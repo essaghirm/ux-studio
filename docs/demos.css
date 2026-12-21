@@ -546,7 +546,7 @@
 .bills .pitch {
   background: repeating-radial-gradient(ellipse at 78% 50%, transparent 0 4.5cqw, #8cfac416 4.6cqw 4.7cqw);
 }
-.bills .pitch p {
+.bills .pitch article > p {
   color: #def5ed;
 }
 .office {
@@ -669,7 +669,7 @@
   max-width: 48ch;
   color: #c0c2cc;
 }
-.app .pitch small {
+.app .pitch article > small {
   color: #b3a6ff;
 }
 .app .pitch h2 {

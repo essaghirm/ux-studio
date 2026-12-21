@@ -28,7 +28,9 @@ Start a fresh session. In Codex try `$ux-studio Open the gallery demo`. In Claud
 
 **ChatGPT, Claude and other chats** can use the [chat companion](https://github.com/essaghirm/ux-studio/releases/download/v0.2.0-beta.1/ux-studio-chat.zip) where skill uploads are enabled, or the [portable prompt](docs/chat-prompt.md). Copy the selected element's prompt into chat and paste its proposal back into the local editor.
 
-The [browser playground](https://essaghirm.github.io/ux-studio/) has 11 editable examples. Start with [Bootstrap](https://essaghirm.github.io/ux-studio/?demo=bootstrap#playground) or try the [Laravel-inspired](https://essaghirm.github.io/ux-studio/?demo=framework#playground) and [Anthropic-inspired](https://essaghirm.github.io/ux-studio/?demo=research#playground) designs. Select a card, edit its text or use the inspector path to choose the entire section. [Try the selection shortcuts](docs/guide.md#select-elements-in-the-playground). Only the installed editor writes to a local project.
+[Download the Chrome beta](https://essaghirm.github.io/ux-studio/assets/ux-studio-chrome.zip) to preview edits on a website in your own tab. [Installation and privacy](docs/chrome.md).
+
+The [browser playground](https://essaghirm.github.io/ux-studio/) has 11 editable examples. Start with [Bootstrap](https://essaghirm.github.io/ux-studio/?demo=bootstrap#playground) or try the [Laravel](https://essaghirm.github.io/ux-studio/?demo=framework#playground) and [Anthropic](https://essaghirm.github.io/ux-studio/?demo=research#playground) homepage excerpts. Select a card, edit its text or use the inspector path to choose the entire section. [Try the selection shortcuts](docs/guide.md#select-elements-in-the-playground). Only the installed editor writes to a local project.
 
 ## What you can try
 

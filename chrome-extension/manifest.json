@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "UX Studio – Visual Inspector",
+  "version": "0.1.0",
+  "description": "Select text, buttons and cards on a web page and preview style changes in your tab. Reload to return to the original.",
+  "permissions": ["activeTab", "scripting"],
+  "icons": { "16": "icon16.png", "48": "icon48.png", "128": "icon128.png" },
+  "action": { "default_title": "Edit this page with UX Studio" },
+  "background": { "service_worker": "action.js" },
+  "commands": { "_execute_action": { "suggested_key": { "default": "Alt+Shift+U" } } }
+}

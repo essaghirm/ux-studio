@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; form-action 'none'; base-uri 'none'"
+    />
+    <title>UX Studio editable preview</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="demos.css?canvas=1" />
+    <link rel="stylesheet" href="showcase.css?canvas=1" />
+    <style>
+      body {
+        display: flex;
+        justify-content: center;
+        height: 100vh;
+        overflow: hidden;
+        background: #ececf2;
+      }
+    </style>
+  </head>
+  <body>
+    <main id="site" tabindex="0" aria-label="Editable example"></main>
+    <span hidden id="pickLabel" aria-hidden="true"></span>
+  </body>
+</html>

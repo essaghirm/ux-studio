@@ -3,46 +3,66 @@ import { showcase } from './showcase.js'
 export const photos = ['headphones', 'studio', 'speaker', 'earbuds', 'workspace'].map(
   (file) => 'assets/' + file + '.webp',
 )
+function nav(items) {
+  return items.map((name, i) => `<span data-edit="Nav ${i + 1}" data-group="Link">${name}</span>`).join('')
+}
 const examples = {
   ...showcase,
   framework: {
-    brand: 'Forgebay',
-    nav: ['Cloud', 'Frameworks', 'Docs', 'Community'],
-    end: 'Deploy on Cloud  ↗',
-    label: 'New release   /   Deploy Python and Node apps from one dashboard   →',
-    headline: 'Build your application.\nWe’ll run the servers.',
-    copy: 'Connect a repository, choose a region and push your first build. Forgebay handles the web servers, queues and database.',
-    cta: 'Deploy an app   ↗',
-    title: 'From local to live',
+    colors: ['#20201e', '#f8f8f6', '#fcfcfb', '#222220', '#454541', '#ffffff'],
+    intro: `<div class="release-note" data-edit="Announcement" data-zone="announcement">
+      <span data-edit="Update">Ruby on Rails is now available on Laravel Cloud.</span>
+      <span data-edit="Announcement action">Explore Cloud</span>
+      <span data-edit="Dismiss">×</span>
+    </div>
+    <div class="samplebar" data-zone="navigation" data-edit="Navigation">
+      <img data-edit="Brand" src="assets/laravel-mark.svg" alt="Laravel">
+      <div class="slinks" data-edit="Links">${nav(['Cloud', 'Frameworks', 'Docs', 'Community', 'Blog'])}</div>
+      <span class="cloud-search widget" data-edit="Search">⌕　Search　　 ⌘K</span>
+      <span class="bag" data-edit="Account">Deploy on Cloud　›</span>
+    </div>
+    <section class="pitch" data-edit="Banner" data-zone="banner">
+      <article data-edit="Hero layout">
+        <h2 data-edit="Headline">Laravel helps you build and scale ambitious applications.</h2>
+        <p data-edit="Description">With Laravel Cloud, you can deploy, manage and scale apps built with Laravel, Rails, Python, Node, Go or Rust.</p>
+        <p data-edit="Frameworks">We build open-source tools for developers, including Laravel Rust, Laravel Go, Laravel PHP and Inertia.</p>
+        <p data-edit="Closing note">Spend more time building your application and less time managing infrastructure.</p>
+        <span class="buy" data-group="Button" data-edit="Button">Deploy on Cloud　›</span>
+      </article>
+    </section>`,
+    title: 'Frameworks',
     cards: [
-      ['Frameworks', 'Start with the tools your team already knows.'],
-      ['Cloud', 'Deploy each branch to its own environment.'],
-      ['Observability', 'Trace slow requests and check queue times.'],
+      ['Laravel PHP', 'Start a PHP project with routing, queues and database tools.'],
+      ['Laravel Rust', 'Build a full-stack Rust application with familiar Laravel conventions.'],
+      ['Laravel Go', 'Bring the Laravel development experience to Go.'],
     ],
-    colors: ['#20201e', '#f8f8f6', '#fdfdfc', '#222220', '#454541', '#ffffff'],
-    visual: `<div class="dev-notes" data-edit="Developer notes">
-    <p data-edit="Framework note">Our open-source tools include a router, a test runner and a command line for local development.</p>
-    <p data-edit="Closing note">Start on your laptop. Scale when you’re ready.</p></div>`,
+    action: 'Read the docs  ›',
   },
   research: {
-    brand: 'MERIDIAN',
-    nav: ['News', 'Research', 'Policy', 'Company'],
-    end: 'Explore our work   ↗',
-    label: 'Field notes   /   01',
-    headline: 'Research for a changing planet.',
-    copy: 'We bring scientists and communities together to understand how a warmer world is reshaping the places we call home.',
-    cta: 'Read the report  →',
-    title: 'Latest research',
+    colors: ['#faf9f5', '#f3f2ed', '#faf9f5', '#525250', '#525250', '#141413'],
+    intro: `<div class="samplebar" data-zone="navigation" data-edit="Navigation">
+       <img data-edit="Brand" src="assets/anthropic-mark.svg" alt="Anthropic">
+       <div class="slinks" data-edit="Links">${nav(['News', 'Research', 'Policy', 'Commitments', 'Company', 'Try Claude'])}</div>
+       <span class="bag" data-edit="Search">⌕</span>
+       <span class="bag" data-edit="Menu">☰</span>
+    </div>
+    <section class="pitch" data-zone="banner" data-edit="Banner">
+      <article data-edit="Hero layout"><h2 data-edit="Headline">AI research and products that put safety at the frontier.</h2> <p data-edit="Description">AI will change the world. As a public benefit corporation, Anthropic works to ensure that people benefit from AI while reducing its risks.</p></article>
+      <div class="journal-cover" data-edit="Feature">
+        <small data-edit="Label">Introducing</small>
+        <strong data-edit="Feature title"><span data-edit="Title line">Claude</span><br><span data-edit="Subtitle">Conjectures</span></strong>
+        <div class="rule" data-edit="Divider"></div>
+        <span class="buy" data-group="Button" data-edit="Button">Learn more  →</span>
+      </div>
+    </section>`,
+    title: 'Announcements',
     cards: [
-      ['Living shorelines', 'How coastal forests adapt to rising tides.'],
-      ['Night heat', 'Mapping the warmest blocks after sunset.'],
-      ['High water', 'A field guide to river restoration.'],
+      ['Fable 5.2 and Mythos 5.2', 'Explore the two models and their technical capabilities.'],
+      ['Claude Opus 5.5', 'See how Opus approaches software development and knowledge work.'],
+      ['Claude Sonnet 5.5', 'Learn about the latest changes to the Sonnet model family.'],
     ],
-    colors: ['#faf8f3', '#efeee9', '#faf9f5', '#25251f', '#423f3a', '#131411'],
-    visual: `<div class="journal-cover" data-edit="Report cover">
-     <small data-edit="Report series">New report</small><strong data-edit="Report title"><span data-edit="Title line">The shape</span><br><span data-edit="Subtitle">of winter</span></strong></div>`,
+    action: 'Read announcement  →',
   },
-
   shop: {
     brand: 'Hiwave',
     nav: ['Headphones', 'Speakers', 'Earbuds', 'Support'],
@@ -161,16 +181,17 @@ export { examples }
 
 export function sample(s) {
   if (s.markup) return `<div class="sample">${s.markup}</div>`
-  const framework = s === examples.framework
-  const label = `<small data-edit="Label">${s.label}</small>`
-  return `<div class="sample">${framework ? label : ''}
-  <div class="samplebar" data-zone="navigation" data-edit="Navigation">
-   <strong data-edit="Brand">${s.brand}</strong><div class="slinks" data-edit="Links">${s.nav.map((v, i) => `<span data-edit="Nav ${i + 1}" data-group="Link">${v}</span>`).join('')}</div><span class="bag" data-edit="Account">${s.end}</span>
+  const intro =
+    s.intro ??
+    `  <div class="samplebar" data-zone="navigation" data-edit="Navigation">
+   <strong data-edit="Brand">${s.brand}</strong><div class="slinks" data-edit="Links">${nav(s.nav)}</div><span class="bag" data-edit="Account">${s.end}</span>
   </div>
   <section class="pitch" data-zone="banner" data-edit="Banner">
-    <article data-edit="Hero layout">${framework ? '' : label}<h2 data-edit="Headline">${s.headline}</h2><p data-edit="Description">${s.copy}</p>${framework ? s.visual : ''}<span class="buy" data-group="Button" data-edit="Button">${s.cta}</span></article>
-    ${framework ? '' : s.visual}
+    <article data-edit="Hero layout"><small data-edit="Label">${s.label}</small><h2 data-edit="Headline">${s.headline}</h2><p data-edit="Description">${s.copy}</p><span class="buy" data-group="Button" data-edit="Button">${s.cta}</span></article>
+    ${s.visual}
   </section>
+`
+  return `<div class="sample">${intro}
   <section class="offer" data-zone="cards" data-edit="Collection">
     <h3 data-edit="Section heading">${s.title}</h3><div class="items" data-edit="Card layout">
     ${s.cards
@@ -179,7 +200,7 @@ export function sample(s) {
      ${photo ? `<img src="assets/${photo}.webp" data-edit="Photo ${i + 1}" data-group="Photo" alt="${alt}">` : ''}
      <strong data-edit="Title ${i + 1}" data-group="Title">${title}</strong>
      <p data-edit="Copy ${i + 1}">${copy}</p>
-     <span data-edit="Action ${i + 1}" data-group="Button" class="buy">${photo ? 'Shop now  ↗' : 'Learn more  →'}</span></article>`,
+     <span data-edit="Action ${i + 1}" data-group="Button" class="buy">${photo ? 'Shop now  ↗' : (s.action ?? 'Learn more  →')}</span></article>`,
       )
       .join('')}
     </div>

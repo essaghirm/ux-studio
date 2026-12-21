@@ -6,13 +6,17 @@
 
 ## Select elements in the playground
 
-The [public playground](https://essaghirm.github.io/ux-studio/#playground) has 11 English examples. The featured tabs open a Bootstrap adaptation and original designs inspired by Laravel and Anthropic. Choose **All 11 sites** to explore Lenis, parallax.js, Store, Payments, Tasks, Invoices, Consulting and Projects. Each example keeps a separate draft until you refresh. Reference links and photography credits are in the footer. No installation is needed.
+The [public playground](https://essaghirm.github.io/ux-studio/#playground) has 11 English examples. The featured tabs open a Bootstrap adaptation and editable excerpts of the Laravel and Anthropic homepages. The previews use local markup and assets in an iframe that blocks scripts and external assets. Your changes only affect the preview. Choose **All 11 sites** to explore Lenis, parallax.js, Store, Payments, Tasks, Invoices, Consulting and Projects. Each example keeps a separate draft until you refresh. Reference links and photography credits are in the footer. No installation is needed.
 
 - Click or tap text, a photo, a card or a dashboard item. Double-click text to select its copy in the inspector.
 - Use the path above the selected element to choose its parent card, grid or section. Option-click on Mac or Alt-click on Windows selects the immediate parent.
 - Open **Layers** to search for a layer by name or visible text. This also works for small or covered items.
 - Focus the preview with Tab. Up selects the parent, Down its first visible child, and Left or Right the previous or next sibling.
 - Use **Open full editor** to edit in a second tab. The preview width in each tab is independent.
+
+## Open another website
+
+Choose **Open URL**, enter a website address and click **Open**. In the new tab, activate the [Chrome extension](chrome.md) to select an element. The address opens directly in your browser. UX Studio does not download a copy of that site.
 
 ## Try global styles
 

@@ -1,9 +1,17 @@
-import { examples, sample, photos } from './demos.js'
+import { examples, sample, photos } from './demos.js?canvas=1'
 const $ = (id) => document.getElementById(id)
 const all = (s, el = document) => [...el.querySelectorAll(s)]
 const icon = (name) => `<svg class="ico" aria-hidden="true"><use href="assets/icons.svg#${name}"/></svg>`
 all('[data-icon]').forEach((el) => (el.outerHTML = icon(el.dataset.icon)))
-const site = $('site')
+// Only our local, script-free document is mounted here. Never navigate the frame to a visitor URL.
+const canvas = $('canvas')
+if (!canvas.contentDocument?.getElementById('site') || canvas.contentDocument.readyState !== 'complete')
+  await new Promise((resolve) => canvas.addEventListener('load', resolve, { once: true }))
+const preview = canvas.contentDocument
+const site = preview.getElementById('site')
+function listenBoth(event, handler, capture = false) {
+  for (const doc of [document, preview]) doc.addEventListener(event, handler, capture)
+}
 
 const state = () => ({
   draft: { edits: {}, blocks: [] },
@@ -34,8 +42,7 @@ let current = Object.hasOwn(examples, requested) ? requested : 'bootstrap',
   folded = false
 const data = () => projects[onPage ? 'page' : current],
   view = () => data().draft
-const targets = () =>
-  onPage ? all('main [data-edit]').filter((el) => !site.contains(el)) : all('[data-edit]', site)
+const targets = () => (onPage ? all('main [data-edit]') : all('[data-edit]', site))
 const selected = () => targets().find((el) => el.dataset.edit === data().id)
 const show = (el, active) => el.setAttribute('aria-pressed', String(active))
 const safe = (x) =>
@@ -115,7 +122,7 @@ function block({ id, title, copy, cta }) {
   return `<section class="offer extra" data-zone="extra${id}" data-edit="Block ${id}"><h3 data-edit="Heading ${id}">${title}</h3><p data-edit="Paragraph ${id}">${copy}</p><span class="buy" data-group="Button" data-edit="Block action ${id}">${cta}</span></section>`
 }
 function render(preserve = true) {
-  $('pickLabel').hidden = true
+  preview.getElementById('pickLabel').hidden = true
   const d = data()
   if (!onPage) {
     const y = preserve ? site.scrollTop : d.scroll
@@ -124,10 +131,8 @@ function render(preserve = true) {
     picker.value = document.querySelector('[data-site="' + current + '"]') ? '' : current
     const title = picker.querySelector('option[value="' + current + '"]').textContent
     site.setAttribute('aria-label', 'Editable example · ' + title)
-    const study = current === 'framework' || current === 'research'
     $('demoHelp').textContent =
-      (study ? 'Inspired by ' + title.split(' ')[0] + '. ' : '') +
-      'Pick an element. Use the inspector path to select its container. Refresh clears edits.'
+      'Editable preview. Pick an element or use its path to select the container. Refresh clears edits.'
     site.className = current
     site.innerHTML = sample(examples[current])
     if (!compare) site.firstElementChild.insertAdjacentHTML('beforeend', d.draft.blocks.map(block).join(''))
@@ -241,7 +246,7 @@ function pickPath(el) {
     : ''
 }
 function design(el) {
-  const cs = getComputedStyle(el),
+  const cs = el.ownerDocument.defaultView.getComputedStyle(el),
     d = data(),
     n = matches().length
   const val = (prop) => view().edits[d.id]?.[slot(d, prop)]?.[prop]
@@ -770,9 +775,60 @@ function action(btn) {
       return openTab()
   }
 }
+function openUrlDialog() {
+  dialog(
+    'Edit a website in Chrome',
+    `<form id="urlForm">
+ <p>Open a site in a new tab, then click the UX Studio extension to start selecting elements. Your edits stay in the tab.</p>
+ <label for="website">Website address</label>
+ <div><input id="website" type="text" inputmode="url" placeholder="https://example.com" autocomplete="off" autocapitalize="off" spellcheck="false" required><button class="dark" type="submit">Open ↗</button></div>
+ <div class="setup"><strong>First time?</strong>
+ <ol><li><a href="assets/ux-studio-chrome.zip" download>Download the Chrome beta</a> and unzip it.</li>
+ <li>Open <code>chrome://extensions</code> and enable Developer mode.</li>
+ <li>Choose <b>Load unpacked</b> and select the unzipped folder.</li></ol>
+ <a href="https://github.com/essaghirm/ux-studio/blob/main/docs/chrome.md" target="_blank" rel="noopener noreferrer">Setup, permissions and privacy ↗</a></div>
+ </form>`,
+  )
+  const field = $('website')
+  field.focus()
+  field.oninput = () => field.setCustomValidity('')
+  $('urlForm').onsubmit = (e) => {
+    e.preventDefault()
+    const input = field.value.trim()
+    let url
+    try {
+      if (
+        /[\s\\]/.test(input) ||
+        (/^[a-z][a-z\d+.-]*:/i.test(input) &&
+          !/^https?:\/\//i.test(input) &&
+          !/^[\w.-]+:\d+(?:[/?#]|$)/.test(input))
+      )
+        throw new Error()
+      url = new URL(/^https?:\/\//i.test(input) ? input : 'https://' + input)
+      if (
+        !/^https?:$/.test(url.protocol) ||
+        url.username ||
+        url.password ||
+        !url.hostname ||
+        (!url.hostname.includes('.') && url.hostname !== 'localhost' && !url.hostname.startsWith('['))
+      )
+        throw new Error()
+    } catch {
+      field.setCustomValidity(
+        'Enter a website address without a username or password, such as https://example.com.',
+      )
+      field.reportValidity()
+      return
+    }
+    window.open(url.href, '_blank', 'noopener,noreferrer')
+    $('sheet').close()
+    field.value = ''
+  }
+}
 function hookEvents() {
+  $('openUrl').onclick = openUrlDialog
   $('demoPicker').onchange = (e) => switchTo(e.target.value)
-  document.addEventListener('click', (e) => {
+  listenBoth('click', (e) => {
     const btn = e.target.closest('button')
     if (btn?.dataset.act) {
       action(btn)
@@ -805,14 +861,14 @@ function hookEvents() {
     field?.focus({ preventScroll: true })
     field?.select()
   })
-  const tag = $('pickLabel')
+  const tag = preview.getElementById('pickLabel')
   let hovered
   function clearHover() {
     hovered?.removeAttribute('data-hover')
     hovered = null
     tag.hidden = true
   }
-  document.addEventListener('pointerover', (e) => {
+  listenBoth('pointerover', (e) => {
     const el = e.target.closest('[data-edit]')
     if (el === hovered) return
     clearHover()
@@ -847,7 +903,7 @@ function hookEvents() {
     e.preventDefault()
     if (jump[e.key]) choose(jump[e.key].dataset.edit, true)
   })
-  document.addEventListener('keydown', (e) => {
+  listenBoth('keydown', (e) => {
     if (document.querySelector('dialog[open]')) return
     if (e.key === 'Escape') {
       if (onPage) pageMode()
@@ -1084,15 +1140,15 @@ function setupTour() {
   const interrupt = (e) => {
     if (!tour || e.target.closest('#tour,#watch,#replay')) return
     stopTour(
-      e.target.closest('#bench') &&
+      (e.target.ownerDocument === preview || e.target.closest('#bench')) &&
         !e.target.closest('[data-site],#demoPicker') &&
         !tour.original.undo.length &&
         !tour.original.snaps.length &&
         !tour.original.applied,
     )
   }
-  document.addEventListener('pointerdown', interrupt, true)
-  document.addEventListener('keydown', interrupt, true)
+  listenBoth('pointerdown', interrupt, true)
+  listenBoth('keydown', interrupt, true)
 }
 async function copy(text) {
   try {

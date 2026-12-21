@@ -15,6 +15,13 @@ try {
     if (new URL(r.url()).origin !== new URL(origin).origin) err.push('unexpected connection')
   })
   await p.goto(origin)
+  const frame = p.frameLocator('#canvas')
+  assert.equal(await p.getAttribute('#canvas', 'src'), 'canvas.html')
+  assert.match(
+    await frame.locator('meta[http-equiv="Content-Security-Policy"]').getAttribute('content'),
+    /script-src 'none'/,
+  )
+  const inside = (selector) => frame.locator(selector)
   const click = (s) => p.locator(s).first().click()
   const act = (x) => click('#dock [data-act="' + x + '"]')
   const tab = (x) => click('#dock [data-tab="' + x + '"]')
@@ -23,7 +30,7 @@ try {
     await e.fill(v)
     await e.press('Tab')
   }
-  const radius = () => p.locator('#site .buy').evaluateAll((els) => els.map((e) => e.style.borderRadius))
+  const radius = () => inside('#site .buy').evaluateAll((els) => els.map((e) => e.style.borderRadius))
   const examples = {
     framework: ['Title 1', 'Card 1'],
     research: ['Title 1', 'Card 1'],
@@ -35,18 +42,20 @@ try {
     app: ['Issue name 1', 'Issue 1'],
   }
   assert.equal(await p.locator('[data-site]').count(), 3)
-  assert.equal(await p.locator('footer #credits li a').count(), 13)
-  assert.equal(await p.locator('#site a').count(), 0)
+  assert.equal(await p.locator('footer #credits li a').count(), 11)
+  assert.equal(await inside('#site a').count(), 0)
   const selected = async (id) => assert.equal(await p.locator('#element').inputValue(), id)
-  const pick = (id) => click('#site [data-edit="' + id + '"]')
+  const pick = (id) => inside('#site [data-edit="' + id + '"]').click()
   const load = async (name) => {
     const tab = p.locator('[data-site="' + name + '"]')
     if (await tab.count()) await tab.click()
     else await p.selectOption('#demoPicker', name)
-    await p.waitForSelector('#site.' + name + ' [data-edit]')
+    await inside('#site.' + name + ' [data-edit]')
+      .first()
+      .waitFor()
     assert.equal(new URL(p.url()).searchParams.get('demo'), name)
   }
-  await p.waitForSelector('#site.bootstrap [data-picked]')
+  await inside('#site.bootstrap [data-picked]').waitFor()
   assert.ok(await p.locator('.top .brand img').evaluate((img) => img.clientWidth <= 136))
   assert.equal(await p.locator('#features article').count(), 9)
   assert.equal(await p.locator('#demoPicker optgroup option').count(), 11)
@@ -63,7 +72,7 @@ try {
     ['parallax', 'Lighthouse', 'Beacon'],
   ]) {
     await load(name)
-    const ids = await p.locator('#site [data-edit]').evaluateAll((els) => els.map((el) => el.dataset.edit))
+    const ids = await inside('#site [data-edit]').evaluateAll((els) => els.map((el) => el.dataset.edit))
     assert.equal(new Set(ids).size, ids.length)
     await pick(child)
     await selected(child)
@@ -71,10 +80,7 @@ try {
     await selected(parent)
     for (const size of ['phone', 'tablet', 'desktop']) {
       await click('[data-size="' + size + '"]')
-      assert.ok(
-        await p.locator('#site').evaluate((e) => e.scrollWidth <= e.clientWidth + 1),
-        name + ' ' + size,
-      )
+      assert.ok(await inside('#site').evaluate((e) => e.scrollWidth <= e.clientWidth + 1), name + ' ' + size)
     }
     await tab('Theme')
     await p.locator('[data-token="Primary"]').evaluate((e) => {
@@ -82,20 +88,26 @@ try {
       e.dispatchEvent(new Event('input'))
     })
     assert.ok(
-      await p
-        .locator('#site .buy')
-        .evaluateAll(
-          (els) => els.length && els.every((e) => getComputedStyle(e).backgroundColor === 'rgb(18, 52, 86)'),
-        ),
+      await inside('#site .buy').evaluateAll(
+        (els) => els.length && els.every((e) => getComputedStyle(e).backgroundColor === 'rgb(18, 52, 86)'),
+      ),
     )
     await click('[data-act=undo]')
     console.log('PASS', name)
   }
   for (const [name, [child, parent]] of Object.entries(examples)) {
     await load(name)
-    const ids = await p.locator('#site [data-edit]').evaluateAll((els) => els.map((el) => el.dataset.edit))
+    const ids = await inside('#site [data-edit]').evaluateAll((els) => els.map((el) => el.dataset.edit))
     assert.equal(new Set(ids).size, ids.length)
     assert.ok(ids.length > 30)
+    if (name === 'framework' || name === 'research') {
+      const logo = inside('#site img[data-edit=Brand]')
+      assert.equal(await logo.getAttribute('alt'), name === 'framework' ? 'Laravel' : 'Anthropic')
+      assert.ok(await logo.evaluate((img) => img.naturalWidth > 0))
+      assert.equal(await inside('script,iframe,a,form').count(), 0)
+      await pick('Brand')
+      await selected('Brand')
+    }
     await pick(child)
     await selected(child)
     await click('[data-parent="' + parent + '"]')
@@ -104,16 +116,16 @@ try {
     await selected('Title 2')
     await click('[data-parent="Card 2"]')
     await selected('Card 2')
-    await p.locator('#site').focus()
+    await inside('#site').focus()
     await p.keyboard.press('ArrowRight')
     await selected('Card 3')
     await p.keyboard.press('ArrowUp')
     await selected('Card layout')
     await p.keyboard.press('ArrowDown')
     await selected('Card 1')
-    await p.locator('#site [data-edit="Headline"]').dblclick()
+    await inside('#site [data-edit="Headline"]').dblclick()
     assert.ok(await p.evaluate(() => document.activeElement.matches('textarea[data-prop="text"]')))
-    const title = await p.locator('#site [data-edit="Title 1"]').innerText()
+    const title = await inside('#site [data-edit="Title 1"]').innerText()
     await act('layers')
     await p.fill('#search', title.split(' ').pop())
     await click('[data-id="Title 1"]')
@@ -121,10 +133,7 @@ try {
     await pick('Button')
     for (const size of ['phone', 'tablet', 'desktop']) {
       await click('[data-size="' + size + '"]')
-      assert.ok(
-        await p.locator('#site').evaluate((e) => e.scrollWidth <= e.clientWidth + 1),
-        name + ' ' + size,
-      )
+      assert.ok(await inside('#site').evaluate((e) => e.scrollWidth <= e.clientWidth + 1), name + ' ' + size)
     }
     await tab('Theme')
     await click('#dock summary:has-text("Borders")')
@@ -133,8 +142,7 @@ try {
     await click('summary:has-text("Spacing")')
     await input('[data-token="Padding"]', '12')
     assert.equal(
-      await p
-        .locator('#site .buy')
+      await inside('#site .buy')
         .first()
         .evaluate((e) => e.style.padding),
       '12px',
@@ -148,17 +156,17 @@ try {
     await p.selectOption('#device', 'Phone')
     await input('[data-prop="text"]', 'Hello ' + name)
     await click('[data-size="desktop"]')
-    assert.ok(!(await p.locator('#site .buy').first().innerText()).includes('Hello'))
+    assert.ok(!(await inside('#site .buy').first().innerText()).includes('Hello'))
     await click('[data-size="phone"]')
-    assert.equal(await p.locator('#site .buy').first().innerText(), 'Hello ' + name)
+    assert.equal(await inside('#site .buy').first().innerText(), 'Hello ' + name)
     await tab('Changes')
     await act('save')
     await act('add')
     await click('[data-title="FAQ"]')
-    assert.equal(await p.locator('.extra').count(), 1)
+    assert.equal(await inside('.extra').count(), 1)
     await tab('Changes')
     await act('restore')
-    assert.equal(await p.locator('.extra').count(), 0)
+    assert.equal(await inside('.extra').count(), 0)
     await act('diff')
     await p.waitForSelector('#sheet[open]')
     await p.keyboard.press('Escape')
@@ -171,8 +179,7 @@ try {
     await act('queue')
     await act('proposal')
     assert.equal(
-      await p
-        .locator('#site .buy')
+      await inside('#site .buy')
         .first()
         .evaluate((e) => e.style.backgroundColor),
       'rgb(36, 93, 233)',
@@ -181,16 +188,20 @@ try {
   }
   await load('shop')
   await click('[data-size=phone]')
-  assert.equal(await p.locator('#site .buy').first().innerText(), 'Hello shop')
+  assert.equal(await inside('#site .buy').first().innerText(), 'Hello shop')
   await click('[data-act=reset]')
   await click('[data-act=undo]')
-  assert.equal(await p.locator('#site .buy').first().innerText(), 'Hello shop')
+  assert.equal(await inside('#site .buy').first().innerText(), 'Hello shop')
   const popup = p.waitForEvent('popup')
   await act('open')
   const q = await popup
   await q.waitForSelector('#dock #element')
   await q.locator('[data-prop="border-radius"]').first().fill('15')
-  await p.waitForFunction(() => document.querySelector('#site .buy').style.borderRadius === '15px')
+  await p.waitForFunction(
+    () =>
+      document.querySelector('#canvas').contentDocument.querySelector('#site .buy').style.borderRadius ===
+      '15px',
+  )
   await load('tasks')
   await pick('Task name 2')
   await q.waitForFunction(() => document.querySelector('#element')?.value === 'Task name 2')
@@ -207,6 +218,25 @@ try {
   await click('#floating [data-act=reset]')
   assert.equal(await p.locator('h1 span').textContent(), 'Edit visually.')
   await click('#editPage')
+  await click('#openUrl')
+  for (const invalid of [
+    'javascript:alert(1)',
+    'data:text/html,Hello',
+    'https://name@example.org',
+    'file:///tmp/site.html',
+  ]) {
+    await p.fill('#website', invalid)
+    await click('#urlForm button')
+    assert.ok(await p.locator('#website').evaluate((field) => !field.validity.valid))
+  }
+  await p.fill('#website', origin + '?demo=research#playground')
+  const opened = p.waitForEvent('popup')
+  await click('#urlForm button')
+  const external = await opened
+  await external.waitForLoadState('domcontentloaded')
+  assert.equal(await external.evaluate(() => window.opener), null)
+  assert.equal(new URL(external.url()).searchParams.get('demo'), 'research')
+  await external.close()
   await click('#watch')
   await click('#pause')
   await click('#stop')
