@@ -4,6 +4,16 @@
 
 **Upgrading from Site Studio?** Follow the [migration guide](migration.md) before installing.
 
+## Select elements in the playground
+
+The [public playground](https://essaghirm.github.io/ux-studio/#playground) has six original English demos. Store, Payments, Tasks, Invoices, Consulting and Projects each keep a separate draft until you refresh. Reference links and photography credits are in the footer. No installation is needed.
+
+- Click or tap text, a photo, a card or a dashboard item. Double-click text to select its copy in the inspector.
+- Use the path above the selected element to choose its parent card, grid or section. Option-click on Mac or Alt-click on Windows selects the immediate parent.
+- Open **Layers** to search for a layer by name or visible text. This also works for small or covered items.
+- Focus the preview with Tab. Up selects the parent, Down its first visible child, and Left or Right the previous or next sibling.
+- Use **Open full editor** to edit in a second tab. The preview width in each tab is independent.
+
 ## Try global styles
 
 Open the [playground](https://essaghirm.github.io/ux-studio/), pick an example and choose **Theme**. Set **Devices** to **All** for shared values. Change the primary color, then adjust margins, padding and gaps under **Spacing & layout**. Section, card and button padding can override general padding. Inspect multiple widths and review **Changes**. The public demo keeps edits in your browser. Its AI suggestions are simulated.

@@ -1,66 +1,8 @@
+import { examples, sample, photos } from './demos.js'
 const $ = (id) => document.getElementById(id)
 const all = (s, el = document) => [...el.querySelectorAll(s)]
 const icon = (name) => `<svg class="ico" aria-hidden="true"><use href="assets/icons.svg#${name}"/></svg>`
 all('[data-icon]').forEach((el) => (el.outerHTML = icon(el.dataset.icon)))
-const examples = {
-  shop: {
-    name: 'Sona',
-    nav: ['Headphones', 'Accessories', 'Our story'],
-    end: 'Bag (0)',
-    kicker: 'Introducing Sona 01',
-    headline: 'Sound in\nfull color.',
-    caption: 'Immersive wireless headphones. Up to 50 hours of pure listening.',
-    cta: 'Shop now  ↗',
-    image: 'audio.webp',
-    alt: 'Tangerine over-ear headphones',
-    title: 'Explore the collection',
-    items: [
-      ['Sona 01', 'Tangerine  /  $249'],
-      ['Sona 02', 'Stone  /  $279'],
-      ['Sona Mini', 'Graphite  /  $149'],
-    ],
-  },
-  agency: {
-    name: 'Forma.',
-    nav: ['Practice', 'Projects', 'Studio'],
-    end: 'Contact ↗',
-    kicker: 'Architecture studio',
-    headline: 'Spaces for\nliving.',
-    caption: 'Architecture and interiors shaped by place, material and light.',
-    cta: 'View projects  ↗',
-    image: 'forma.webp',
-    alt: 'Sunlit stone facade and blue sky',
-    title: 'Our practice',
-    items: [
-      ['Architecture', 'Buildings shaped around the people who use them.'],
-      ['Interiors', 'Texture, light and objects for everyday living.'],
-      ['Planning', 'Streets and public spaces made to last.'],
-    ],
-  },
-  app: {
-    name: '◈ Relay',
-    nav: ['Product', 'Solutions', 'Pricing'],
-    end: 'Sign in ↗',
-    kicker: 'Analytics for teams',
-    headline: 'See what\nworks.',
-    caption: 'Follow the path from a first visit to a returning customer.',
-    cta: 'Start free  ↗',
-    title: 'Choose a plan',
-    items: [
-      ['Starter', '$0 per month'],
-      ['Studio', '$29 per month'],
-      ['Business', '$99 per month'],
-    ],
-  },
-}
-function sample(s) {
-  return `<div class="sample">
-<div class="samplebar" data-zone="navigation"><strong data-edit="Brand">${s.name}</strong><div class="slinks">${s.nav.map((v, i) => `<span data-edit="Nav ${i + 1}" data-group="Link">${v}</span>`).join('')}</div><span class="bag" data-edit="Account">${s.end}</span></div>
-<section class="pitch" data-zone="banner" data-edit="Banner">
-<article data-edit="Hero layout"><small data-edit="Label">${s.kicker}</small><h2 data-edit="Headline">${s.headline}</h2><p data-edit="Description">${s.caption}</p><span class="buy" data-group="Button" data-edit="Button">${s.cta}</span></article>
-${s.image ? `<img data-edit="Product image" class="product" src="assets/${s.image}" alt="${s.alt}">` : `<div class="chart" data-edit="Graph"><small data-edit="Metric">Active customers</small><b data-edit="Number">18,420</b><div>${[14, 28, 17, 36, 29, 56, 40, 72, 60, 84, 67, 98].map((h) => `<i style="height:${h}%"></i>`).join('')}</div>Jan &nbsp; — &nbsp; Dec</div>`}
-</section><section class="offer" data-zone="cards" data-edit="Collection"><h3 data-edit="Section heading">${s.title}</h3><div class="items" data-edit="Card layout">${s.items.map(([a, b], i) => `<article data-edit="Card ${i + 1}" data-group="Card" class="item"><strong data-edit="Title ${i + 1}" data-group="Title">${a}</strong><p data-edit="Copy ${i + 1}">${b}</p><span data-edit="Action ${i + 1}" data-group="Button" class="buy">${s.cta}</span></article>`).join('')}</div></section></div>`
-}
 const site = $('site')
 
 const state = () => ({
@@ -77,7 +19,10 @@ const state = () => ({
   pseudo: 'Default',
   offset: 0,
 })
-const projects = { shop: state(), agency: state(), app: state(), page: { ...state(), id: 'Opening line' } }
+const projects = {
+  ...Object.fromEntries(Object.keys(examples).map((k) => [k, state()])),
+  page: { ...state(), id: 'Opening line' },
+}
 const clone = structuredClone
 let current = 'shop',
   onPage = false,
@@ -126,7 +71,7 @@ function base(el) {
       css: el.style.cssText,
       alt: el.alt,
       src: el.getAttribute('src'),
-      text: el.childElementCount || el.tagName === 'IMG' ? null : el.textContent,
+      text: el.childElementCount || el.matches('img,[aria-hidden=true]') ? null : el.textContent,
     })
   return originals.get(el)
 }
@@ -158,7 +103,8 @@ function applyStyles() {
       el.alt = style.alt ?? saved.alt
     }
     if (el.classList.contains('buy')) el.dataset.link = style.href || '#details'
-    if (saved.text !== null) el.textContent = style.text ?? saved.text
+    if (saved.text !== null && el.textContent !== (style.text ?? saved.text))
+      el.textContent = style.text ?? saved.text
     for (const [key, val] of Object.entries(style))
       if (!['text', 'src', 'alt', 'href'].includes(key)) el.style.setProperty(key, val)
     el.toggleAttribute('data-picked', !compare && el.dataset.edit === data().id)
@@ -168,6 +114,7 @@ function block({ id, title, copy, cta }) {
   return `<section class="offer extra" data-zone="extra${id}" data-edit="Block ${id}"><h3 data-edit="Heading ${id}">${title}</h3><p data-edit="Paragraph ${id}">${copy}</p><span class="buy" data-group="Button" data-edit="Block action ${id}">${cta}</span></section>`
 }
 function render(preserve = true) {
+  $('pickLabel').hidden = true
   const d = data()
   if (!onPage) {
     const y = preserve ? site.scrollTop : d.scroll
@@ -272,6 +219,18 @@ const square = (act, name, label) =>
   `<button class="square" data-act="${act}" aria-label="${label}" title="${label}">${icon(name)}</button>`
 const flat = (act, name, label) => `<button class="flat" data-act="${act}">${icon(name)}${label}</button>`
 const unit = (n, lo, hi) => Math.max(lo, Math.min(hi, n))
+function pickPath(el) {
+  const parents = []
+  for (let p = el.parentElement.closest('[data-edit]'); p; p = p.parentElement.closest('[data-edit]')) {
+    const id = safe(p.dataset.edit)
+    parents.unshift(
+      `<button type="button" data-act="parent" data-parent="${id}" aria-label="Select ${id}">${id}</button>`,
+    )
+  }
+  return parents.length
+    ? `<div class="pick-path" role="group" aria-label="Parent elements">${parents.join('<span aria-hidden="true">›</span>')}</div>`
+    : ''
+}
 function design(el) {
   const cs = getComputedStyle(el),
     d = data(),
@@ -297,7 +256,7 @@ function design(el) {
       : `<label class="wide">Text<textarea rows="1" maxlength="160" data-prop="text">${safe(el.textContent)}</textarea></label>`
   const fonts = ['Geist', 'Georgia', 'Arial', 'Verdana', 'monospace']
   return `<fieldset>
- <label class="element">${icon('square-dashed-mouse-pointer')}<select aria-label="Selected element" id="element">${options(
+ ${pickPath(el)}<label class="element">${icon('square-dashed-mouse-pointer')}<select aria-label="Selected element" id="element">${options(
    targets().map((n) => n.dataset.edit),
    d.id,
  )}</select></label>
@@ -505,10 +464,10 @@ function aiPanel() {
  <p class="help">For a real suggestion, copy the prompt into your chat assistant and paste its JSON response.</p></fieldset>`
 }
 function layerPanel() {
-  return `<fieldset><input type="search" aria-label="Search layers" placeholder="Search layers" id="search"><div id="layers">${targets()
+  return `<fieldset><input type="search" aria-label="Search layers" placeholder="Find a layer or text" id="search"><div id="layers">${targets()
     .map(
       (el) =>
-        `<button class="layer" data-act="layer" data-id="${el.dataset.edit}" aria-pressed="${el === selected()}">${icon(el.childElementCount ? 'layers' : 'type')}${safe(el.dataset.edit)}</button>`,
+        `<button class="layer" data-act="layer" data-id="${el.dataset.edit}" aria-pressed="${el === selected()}">${icon(el.childElementCount ? 'layers' : 'type')}<span>${safe(el.dataset.edit)}${!el.childElementCount && (el.alt || el.textContent) ? '<small>' + safe((el.alt || el.textContent).trim().slice(0, 90)) + '</small>' : ''}</span></button>`,
     )
     .join('')}</div></fieldset>`
 }
@@ -554,7 +513,7 @@ function fieldOptions(el) {
     `<label>${name}<select data-prop="${p}">${options(items, view().edits[d.id]?.All?.[p] || (p === 'href' ? el.dataset.link : el.getAttribute(p)) || items[0])}</select></label>`
   if (el.tagName === 'IMG')
     return (
-      control('src', 'Source URL', ['assets/audio.webp', 'assets/forma.webp']) +
+      control('src', 'Source URL', photos) +
       `<label>Alt text<input data-prop="alt" maxlength="125" value="${safe(el.alt)}"></label>`
     )
   return el.classList.contains('buy')
@@ -692,6 +651,8 @@ function action(btn) {
       return group('Layers')
     case 'design':
       return group('Design')
+    case 'parent':
+      return choose(btn.dataset.parent, false)
     case 'layer':
       return choose(btn.dataset.id, true)
     case 'reset':
@@ -816,15 +777,61 @@ function hookEvents() {
       return
     }
     const el = e.target.closest('[data-edit]')
-    if (el && targets().includes(el)) choose(el.dataset.edit, false)
+    if (el && targets().includes(el)) {
+      const parent = e.altKey && el.parentElement.closest('[data-edit]')
+      clearHover()
+      choose((parent || el).dataset.edit, false)
+    }
   })
+  site.addEventListener('dblclick', (e) => {
+    const el = e.target.closest('[data-edit]')
+    if (compare || !el || el !== selected() || base(el).text === null) return
+    const field = panel.querySelector('textarea[data-prop=text]')
+    field?.focus({ preventScroll: true })
+    field?.select()
+  })
+  const tag = $('pickLabel')
+  let hovered
+  function clearHover() {
+    hovered?.removeAttribute('data-hover')
+    hovered = null
+    tag.hidden = true
+  }
   document.addEventListener('pointerover', (e) => {
     const el = e.target.closest('[data-edit]')
-    if (el && !compare && targets().includes(el)) el.toggleAttribute('data-hover', true)
+    if (el === hovered) return
+    clearHover()
+    if (!el || compare || e.pointerType === 'touch' || !targets().includes(el)) return
+    hovered = el
+    el.setAttribute('data-hover', '')
+    if (onPage || el === selected()) return
+    const box = el.getBoundingClientRect(),
+      stage = site.parentElement.getBoundingClientRect()
+    tag.textContent = el.dataset.edit
+    tag.hidden = false
+    tag.style.left = unit(box.left - stage.left, 3, stage.width - tag.offsetWidth - 4) + 'px'
+    const y = box.top - stage.top
+    tag.style.top = unit(y > 26 && box.height < 130 ? y - 24 : y + 6, 2, stage.height - 26) + 'px'
   })
-  document.addEventListener('pointerout', (e) =>
-    e.target.closest('[data-hover]')?.removeAttribute('data-hover'),
-  )
+  site.addEventListener('scroll', clearHover, { passive: true })
+  site.addEventListener('pointerleave', clearHover)
+  site.addEventListener('keydown', (e) => {
+    if (compare || onPage || e.target !== site) return
+    const el = selected()
+    const parent = el.parentElement.closest('[data-edit]')
+    const visible = targets().filter((node) => node.getClientRects().length)
+    const siblings = visible.filter((node) => node.parentElement.closest('[data-edit]') === parent)
+    const i = siblings.indexOf(el)
+    const jump = {
+      ArrowUp: parent,
+      ArrowDown: visible.find((node) => node !== el && el.contains(node)),
+      ArrowLeft: siblings[i - 1],
+      ArrowRight: siblings[i + 1],
+    }
+    if (!Object.hasOwn(jump, e.key)) return
+    e.preventDefault()
+    if (jump[e.key]) choose(jump[e.key].dataset.edit, true)
+  })
   document.addEventListener('keydown', (e) => {
     if (document.querySelector('dialog[open]')) return
     if (e.key === 'Escape') {
@@ -857,7 +864,7 @@ function hookEvents() {
 const tokens = {
   Colors: [
     ['Primary', 'background-color', 'color', '.buy,.bar,[data-edit="Accent line"]'],
-    ['Secondary', 'background-color', 'color', '.item,.chart,.grid article'],
+    ['Secondary', 'background-color', 'color', '.item,.widget,.grid article'],
     ['Canvas', 'background-color', 'color', '.sample,.pitch,.samplebar,.offer,.hero,.section'],
     ['Headings', 'color', 'color', 'h1,h2,h3,.item strong'],
     ['Body text', 'color', 'color', 'p,small,.slinks span'],
@@ -875,24 +882,22 @@ const tokens = {
   'Spacing & layout': [
     ['Margin', 'margin', 60, '[data-edit]'],
     ['Padding', 'padding', 80, '[data-edit]'],
-    ['Gap', 'gap', 64, '.items,.item,.pitch,.grid'],
+    ['Gap', 'gap', 64, '.items,.item,.pitch,.grid,.slinks,.samplebar,.widget'],
     ['Section padding', 'padding', 96, '.pitch,.offer,.hero,.section'],
     ['Card padding', 'padding', 72, '.item,.grid article'],
     ['Button padding', 'padding', 42, '.buy'],
     ['Max width', 'max-width', 1440, '.pitch,.offer,.hero,.section', 300],
   ],
   'Borders & effects': [
-    ['Radius', 'border-radius', 100, '.buy,.item,.chart,img,.grid article'],
-    ['Border color', 'border-color', 'color', '.buy,.item,.chart,img,.grid article'],
-    ['Border width', 'border-width', 14, '.buy,.item,.chart,img,.grid article'],
-    ['Border style', 'border-style', 'line', '.buy,.item,.chart,img,.grid article'],
-    ['Shadow', 'box-shadow', 'shadow', '.buy,.item,.chart,img,.grid article'],
+    ['Radius', 'border-radius', 100, '.buy,.item,.widget,img,.grid article'],
+    ['Border color', 'border-color', 'color', '.buy,.item,.widget,img,.grid article'],
+    ['Border width', 'border-width', 14, '.buy,.item,.widget,img,.grid article'],
+    ['Border style', 'border-style', 'line', '.buy,.item,.widget,img,.grid article'],
+    ['Shadow', 'box-shadow', 'shadow', '.buy,.item,.widget,img,.grid article'],
   ],
 }
 const defaults = {
-  shop: ['#191816', '#f6f0e7', '#f6f0e7', '#191816', '#191816', '#faf8f4'],
-  agency: ['#1f372e', '#e8e5da', '#e8e5da', '#1f372e', '#1f372e', '#f7f6f1'],
-  app: ['#bbb2ff', '#22223c', '#1b1a35', '#ebeaff', '#ebeaff', '#141423'],
+  ...Object.fromEntries(Object.entries(examples).map(([k, example]) => [k, example.colors])),
   page: ['#ef4036', '#f6f6f7', '#ffffff', '#101012', '#606068', '#ffffff'],
 }
 function themeProps(el, source, active) {
@@ -1133,7 +1138,11 @@ let linked,
   stamp = 0,
   sent = ''
 function packed() {
-  return JSON.stringify({ shop: projects.shop, agency: projects.agency, app: projects.app, current, seq })
+  return JSON.stringify({
+    ...Object.fromEntries(Object.keys(examples).map((k) => [k, projects[k]])),
+    current,
+    seq,
+  })
 }
 function syncTabs() {
   if (onPage || receiver || !linked || linked.closed || tour) return

@@ -1,12 +1,14 @@
 import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
-const { chromium, webkit } = createRequire(import.meta.url)(process.env.PLAYWRIGHT_PATH || 'playwright')
-const engine = process.env.WEBKIT ? webkit : chromium
+const { chromium, webkit, firefox } = createRequire(import.meta.url)(
+  process.env.PLAYWRIGHT_PATH || 'playwright',
+)
+const engine = process.env.FIREFOX ? firefox : process.env.WEBKIT ? webkit : chromium
 const browser = await engine.launch(engine === chromium ? { channel: 'chrome' } : {})
 const origin = process.env.PLAYGROUND || 'http://127.0.0.1:57261/'
 try {
   const p = await browser.newPage({ viewport: { width: 1440, height: 970 }, reducedMotion: 'reduce' })
-  p.setDefaultTimeout(4800)
+  p.setDefaultTimeout(9000)
   const err = []
   p.on('pageerror', (e) => err.push(e.message))
   p.on('request', (r) => {
@@ -22,8 +24,54 @@ try {
     await e.press('Tab')
   }
   const radius = () => p.locator('#site .buy').evaluateAll((els) => els.map((e) => e.style.borderRadius))
-  for (const name of ['shop', 'app', 'agency']) {
+  const examples = {
+    shop: ['Photo 1', 'Card 1'],
+    pay: ['Balance', 'Payment summary'],
+    tasks: ['Task name 1', 'Task 1'],
+    bills: ['Notice title', 'Notice text'],
+    agency: ['Print tile 1', 'Workshop print'],
+    app: ['Issue name 1', 'Issue 1'],
+  }
+  assert.equal(await p.locator('[data-site]').count(), 6)
+  assert.equal(await p.locator('footer #credits li a').count(), 11)
+  assert.equal(await p.locator('#site a').count(), 0)
+  const selected = async (id) => assert.equal(await p.locator('#element').inputValue(), id)
+  const pick = (id) => click('#site [data-edit="' + id + '"]')
+  for (const [name, [child, parent]] of Object.entries(examples)) {
     await click('[data-site="' + name + '"]')
+    const ids = await p.locator('#site [data-edit]').evaluateAll((els) => els.map((el) => el.dataset.edit))
+    assert.equal(new Set(ids).size, ids.length)
+    assert.ok(ids.length > 30)
+    await pick(child)
+    await selected(child)
+    await click('[data-parent="' + parent + '"]')
+    await selected(parent)
+    await pick('Title 2')
+    await selected('Title 2')
+    await click('[data-parent="Card 2"]')
+    await selected('Card 2')
+    await p.locator('#site').focus()
+    await p.keyboard.press('ArrowRight')
+    await selected('Card 3')
+    await p.keyboard.press('ArrowUp')
+    await selected('Card layout')
+    await p.keyboard.press('ArrowDown')
+    await selected('Card 1')
+    await p.locator('#site [data-edit="Headline"]').dblclick()
+    assert.ok(await p.evaluate(() => document.activeElement.matches('textarea[data-prop="text"]')))
+    const title = await p.locator('#site [data-edit="Title 1"]').innerText()
+    await act('layers')
+    await p.fill('#search', title.split(' ').pop())
+    await click('[data-id="Title 1"]')
+    await selected('Title 1')
+    await pick('Button')
+    for (const size of ['phone', 'tablet', 'desktop']) {
+      await click('[data-size="' + size + '"]')
+      assert.ok(
+        await p.locator('#site').evaluate((e) => e.scrollWidth <= e.clientWidth + 1),
+        name + ' ' + size,
+      )
+    }
     await tab('Theme')
     await click('#dock summary:has-text("Borders")')
     await input('[data-token="Radius"]', '18')
@@ -89,6 +137,11 @@ try {
   await q.waitForSelector('#dock #element')
   await q.locator('[data-prop="border-radius"]').first().fill('15')
   await p.waitForFunction(() => document.querySelector('#site .buy').style.borderRadius === '15px')
+  await click('[data-site=tasks]')
+  await pick('Task name 2')
+  await q.waitForFunction(() => document.querySelector('#element')?.value === 'Task name 2')
+  await q.locator('[data-parent="Task 2"]').click()
+  await p.waitForFunction(() => document.querySelector('#element')?.value === 'Task 2')
   await q.close()
   await click('#editPage')
   await input('#floating [data-prop=text]', 'Testing')
@@ -103,7 +156,7 @@ try {
   await click('#watch')
   await click('#pause')
   await click('#stop')
-  for (const width of [320, 390, 700, 768, 820, 1024, 1280]) {
+  for (const width of [320, 390, 535, 536, 700, 767, 768, 820, 890, 891, 1023, 1024, 1131, 1280]) {
     await p.setViewportSize({ width, height: 850 })
     await p.waitForTimeout(120)
     assert.ok(

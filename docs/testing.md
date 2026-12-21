@@ -36,6 +36,7 @@ node tests/theme.mjs
 WEBKIT=1 node tests/theme.mjs
 node tests/playground.mjs
 WEBKIT=1 node tests/playground.mjs
+FIREFOX=1 node tests/playground.mjs
 ```
 
 Set `PLAYGROUND` to the published URL for deployment checks. Set `PREVIOUS_STUDIO` to the absolute path of the previous beta's `scripts/session.mjs` to exercise draft migration.

@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#ffffff" />
     <meta
       name="description"
-      content="Try UX Studio, a visual editing skill for Codex and Claude Code. Edit three sample sites, preview mobile layouts and install the local HTML editor."
+      content="Try UX Studio, a visual editing skill for Codex and Claude Code. Edit six original sites, preview mobile layouts and install the local HTML editor."
     />
     <title>UX Studio — Visual web editing for AI coding assistants</title>
     <link rel="canonical" href="https://essaghirm.github.io/ux-studio/" />
@@ -21,8 +21,9 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="assets/mark.svg" />
     <link rel="preload" href="assets/geist.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="assets/audio.webp" as="image" />
+    <link rel="preload" href="assets/headphones.webp" as="image" />
     <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="demos.css" />
     <script type="module" src="play.js"></script>
   </head>
   <body>
@@ -89,15 +90,16 @@
             <div id="bench">
               <div class="toolrow">
                 <div class="seg tabs" role="group" aria-label="Example website">
-                  <button data-site="shop" aria-pressed="true">
-                    <i data-icon="shopping-bag"></i>E-commerce
+                  <button data-site="shop" aria-pressed="true"><i data-icon="shopping-bag"></i>Store</button>
+                  <button data-site="pay" aria-pressed="false"><i data-icon="sparkle"></i>Payments</button>
+                  <button data-site="tasks" aria-pressed="false"><i data-icon="columns-2"></i>Tasks</button>
+                  <button data-site="bills" aria-pressed="false">
+                    <i data-icon="check-check"></i>Invoices
                   </button>
                   <button data-site="agency" aria-pressed="false">
-                    <i data-icon="building-2"></i>Corporate
+                    <i data-icon="grid-2x2"></i>Consulting
                   </button>
-                  <button data-site="app" aria-pressed="false">
-                    <i data-icon="layout-dashboard"></i>SaaS
-                  </button>
+                  <button data-site="app" aria-pressed="false"><i data-icon="layers"></i>Projects</button>
                 </div>
                 <div class="seg sizes" role="group" aria-label="Preview width">
                   <button data-size="desktop" aria-label="Desktop" aria-pressed="true">
@@ -121,7 +123,15 @@
               </div>
               <div class="workspace">
                 <div class="stage">
-                  <div id="site" class="shop" tabindex="0" role="region" aria-label="Editable sample"></div>
+                  <div
+                    id="site"
+                    class="shop"
+                    tabindex="0"
+                    role="region"
+                    aria-label="Editable sample"
+                    aria-describedby="pickHelp"
+                  ></div>
+                  <span hidden id="pickLabel" aria-hidden="true"></span>
                   <div id="tour" hidden>
                     <button id="pause" aria-label="Pause walkthrough"><i data-icon="pause"></i></button
                     ><span></span
@@ -132,9 +142,9 @@
               </div>
             </div>
             <div class="hint">
-              <span
-                ><i data-icon="mouse-pointer-click"></i> Select an element to edit it. Refresh clears your
-                drafts.</span
+              <span id="pickHelp"
+                ><i data-icon="mouse-pointer-click"></i>Pick an element. Use the inspector path to select its
+                container. Refresh clears edits.</span
               ><button id="replay"><i data-icon="play"></i>Replay walkthrough</button>
             </div>
           </section>
@@ -247,12 +257,99 @@
       </section>
     </main>
     <footer class="wrap">
-      <a href="#home"><img src="assets/uxstudio-logo.svg" width="120" height="22" alt="UX Studio" /></a
-      ><a href="https://github.com/essaghirm/ux-studio/issues/new/choose">Feedback</a
-      ><a href="https://github.com/essaghirm/ux-studio">GitHub</a
-      ><a href="https://innovancy.com/en/"
-        >Built by <strong>Innovancy</strong> <i data-icon="arrow-up-right"></i
-      ></a>
+      <div id="credits">
+        <div>
+          <h2>Design references</h2>
+          <p>Six original demos. The links open the independent sites that inspired them.</p>
+          <ul>
+            <li>
+              Store ·
+              <a target="_blank" rel="noopener noreferrer" href="https://www.apple.com/store"
+                >Apple Store <i data-icon="arrow-up-right"></i
+              ></a>
+            </li>
+            <li>
+              Payments ·
+              <a target="_blank" rel="noopener noreferrer" href="https://stripe.com/"
+                >Stripe <i data-icon="arrow-up-right"></i
+              ></a>
+            </li>
+            <li>
+              Tasks ·
+              <a target="_blank" rel="noopener noreferrer" href="https://trello.com/"
+                >Trello <i data-icon="arrow-up-right"></i
+              ></a>
+            </li>
+            <li>
+              Invoices ·
+              <a target="_blank" rel="noopener noreferrer" href="https://www.pay-pool.com/"
+                >Paypool <i data-icon="arrow-up-right"></i
+              ></a>
+            </li>
+            <li>
+              Consulting ·
+              <a target="_blank" rel="noopener noreferrer" href="https://www.leadershipanddesign.org/"
+                >Leadership+Design <i data-icon="arrow-up-right"></i
+              ></a>
+            </li>
+            <li>
+              Projects ·
+              <a target="_blank" rel="noopener noreferrer" href="https://linear.app/"
+                >Linear <i data-icon="arrow-up-right"></i
+              ></a>
+            </li>
+          </ul>
+        </div>
+        <div>
+          <h2>Photography</h2>
+          <p>
+            Photos used under the
+            <a target="_blank" rel="noopener noreferrer" href="https://unsplash.com/license"
+              >Unsplash License <i data-icon="arrow-up-right"></i></a
+            >.
+          </p>
+          <ul>
+            <li>
+              Headphones ·
+              <a target="_blank" rel="noopener noreferrer" href="https://unsplash.com/photos/PDX_a_82obo"
+                >C D-X <i data-icon="arrow-up-right"></i
+              ></a>
+            </li>
+            <li>
+              Studio ·
+              <a target="_blank" rel="noopener noreferrer" href="https://unsplash.com/photos/oBI4NBP2Lhg"
+                >C D-X <i data-icon="arrow-up-right"></i
+              ></a>
+            </li>
+            <li>
+              Speaker ·
+              <a target="_blank" rel="noopener noreferrer" href="https://unsplash.com/photos/xWw4BJmfB5Y"
+                >Sujith R <i data-icon="arrow-up-right"></i
+              ></a>
+            </li>
+            <li>
+              Earbuds ·
+              <a target="_blank" rel="noopener noreferrer" href="https://unsplash.com/photos/UTaIch73Fbg"
+                >Avinash Kumar <i data-icon="arrow-up-right"></i
+              ></a>
+            </li>
+            <li>
+              Office ·
+              <a target="_blank" rel="noopener noreferrer" href="https://unsplash.com/photos/s3hlZ-gdfdQ"
+                >Vitaly Gariev <i data-icon="arrow-up-right"></i
+              ></a>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="#home"><img src="assets/uxstudio-logo.svg" width="120" height="22" alt="UX Studio" /></a
+        ><a href="https://github.com/essaghirm/ux-studio/issues/new/choose">Feedback</a
+        ><a href="https://github.com/essaghirm/ux-studio">GitHub</a
+        ><a href="https://innovancy.com/en/"
+          >Built by <strong>Innovancy</strong> <i data-icon="arrow-up-right"></i
+        ></a>
+      </div>
     </footer>
     <div id="floating" hidden></div>
     <dialog id="lightbox" aria-label="Screenshot">
