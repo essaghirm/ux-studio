@@ -103,6 +103,7 @@ try {
     if (name === 'framework' || name === 'research') {
       const logo = inside('#site img[data-edit=Brand]')
       assert.equal(await logo.getAttribute('alt'), name === 'framework' ? 'Laravel' : 'Anthropic')
+      await logo.evaluate((img) => img.decode())
       assert.ok(await logo.evaluate((img) => img.naturalWidth > 0))
       assert.equal(await inside('script,iframe,a,form').count(), 0)
       await pick('Brand')
