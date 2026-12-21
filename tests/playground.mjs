@@ -25,6 +25,8 @@ try {
   }
   const radius = () => p.locator('#site .buy').evaluateAll((els) => els.map((e) => e.style.borderRadius))
   const examples = {
+    framework: ['Title 1', 'Card 1'],
+    research: ['Title 1', 'Card 1'],
     shop: ['Photo 1', 'Card 1'],
     pay: ['Balance', 'Payment summary'],
     tasks: ['Task name 1', 'Task 1'],
@@ -32,13 +34,65 @@ try {
     agency: ['Print tile 1', 'Workshop print'],
     app: ['Issue name 1', 'Issue 1'],
   }
-  assert.equal(await p.locator('[data-site]').count(), 6)
-  assert.equal(await p.locator('footer #credits li a').count(), 11)
+  assert.equal(await p.locator('[data-site]').count(), 3)
+  assert.equal(await p.locator('footer #credits li a').count(), 13)
   assert.equal(await p.locator('#site a').count(), 0)
   const selected = async (id) => assert.equal(await p.locator('#element').inputValue(), id)
   const pick = (id) => click('#site [data-edit="' + id + '"]')
+  const load = async (name) => {
+    const tab = p.locator('[data-site="' + name + '"]')
+    if (await tab.count()) await tab.click()
+    else await p.selectOption('#demoPicker', name)
+    await p.waitForSelector('#site.' + name + ' [data-edit]')
+    assert.equal(new URL(p.url()).searchParams.get('demo'), name)
+  }
+  await p.waitForSelector('#site.bootstrap [data-picked]')
+  assert.ok(await p.locator('.top .brand img').evaluate((img) => img.clientWidth <= 136))
+  assert.equal(await p.locator('#features article').count(), 9)
+  assert.equal(await p.locator('#demoPicker optgroup option').count(), 11)
+  assert.ok(
+    await p
+      .locator('[data-site] img')
+      .evaluateAll(
+        (icons) => icons.length === 3 && icons.every((i) => i.naturalWidth > 0 && i.clientWidth > 0),
+      ),
+  )
+  for (const [name, child, parent] of [
+    ['bootstrap', 'Agents', 'Actions'],
+    ['lenis', 'Headline', 'Title group'],
+    ['parallax', 'Lighthouse', 'Beacon'],
+  ]) {
+    await load(name)
+    const ids = await p.locator('#site [data-edit]').evaluateAll((els) => els.map((el) => el.dataset.edit))
+    assert.equal(new Set(ids).size, ids.length)
+    await pick(child)
+    await selected(child)
+    await click('[data-parent="' + parent + '"]')
+    await selected(parent)
+    for (const size of ['phone', 'tablet', 'desktop']) {
+      await click('[data-size="' + size + '"]')
+      assert.ok(
+        await p.locator('#site').evaluate((e) => e.scrollWidth <= e.clientWidth + 1),
+        name + ' ' + size,
+      )
+    }
+    await tab('Theme')
+    await p.locator('[data-token="Primary"]').evaluate((e) => {
+      e.value = '#123456'
+      e.dispatchEvent(new Event('input'))
+    })
+    assert.ok(
+      await p
+        .locator('#site .buy')
+        .evaluateAll(
+          (els) => els.length && els.every((e) => getComputedStyle(e).backgroundColor === 'rgb(18, 52, 86)'),
+        ),
+    )
+    await click('[data-act=undo]')
+    console.log('PASS', name)
+  }
   for (const [name, [child, parent]] of Object.entries(examples)) {
-    await click('[data-site="' + name + '"]')
+    await load(name)
     const ids = await p.locator('#site [data-edit]').evaluateAll((els) => els.map((el) => el.dataset.edit))
     assert.equal(new Set(ids).size, ids.length)
     assert.ok(ids.length > 30)
@@ -125,7 +179,7 @@ try {
     )
     console.log('PASS', name)
   }
-  await click('[data-site=shop]')
+  await load('shop')
   await click('[data-size=phone]')
   assert.equal(await p.locator('#site .buy').first().innerText(), 'Hello shop')
   await click('[data-act=reset]')
@@ -137,7 +191,7 @@ try {
   await q.waitForSelector('#dock #element')
   await q.locator('[data-prop="border-radius"]').first().fill('15')
   await p.waitForFunction(() => document.querySelector('#site .buy').style.borderRadius === '15px')
-  await click('[data-site=tasks]')
+  await load('tasks')
   await pick('Task name 2')
   await q.waitForFunction(() => document.querySelector('#element')?.value === 'Task name 2')
   await q.locator('[data-parent="Task 2"]').click()

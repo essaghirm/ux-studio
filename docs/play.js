@@ -24,7 +24,8 @@ const projects = {
   page: { ...state(), id: 'Opening line' },
 }
 const clone = structuredClone
-let current = 'shop',
+const requested = new URLSearchParams(location.search).get('demo')
+let current = Object.hasOwn(examples, requested) ? requested : 'bootstrap',
   onPage = false,
   compare = false,
   panel,
@@ -119,6 +120,14 @@ function render(preserve = true) {
   if (!onPage) {
     const y = preserve ? site.scrollTop : d.scroll
     site.dataset.size = d.width
+    const picker = $('demoPicker')
+    picker.value = document.querySelector('[data-site="' + current + '"]') ? '' : current
+    const title = picker.querySelector('option[value="' + current + '"]').textContent
+    site.setAttribute('aria-label', 'Editable example · ' + title)
+    const study = current === 'framework' || current === 'research'
+    $('demoHelp').textContent =
+      (study ? 'Inspired by ' + title.split(' ')[0] + '. ' : '') +
+      'Pick an element. Use the inspector path to select its container. Refresh clears edits.'
     site.className = current
     site.innerHTML = sample(examples[current])
     if (!compare) site.firstElementChild.insertAdjacentHTML('beforeend', d.draft.blocks.map(block).join(''))
@@ -513,7 +522,7 @@ function fieldOptions(el) {
     `<label>${name}<select data-prop="${p}">${options(items, view().edits[d.id]?.All?.[p] || (p === 'href' ? el.dataset.link : el.getAttribute(p)) || items[0])}</select></label>`
   if (el.tagName === 'IMG')
     return (
-      control('src', 'Source URL', photos) +
+      control('src', 'Source URL', [...new Set([base(el).src, ...photos])]) +
       `<label>Alt text<input data-prop="alt" maxlength="125" value="${safe(el.alt)}"></label>`
     )
   return el.classList.contains('buy')
@@ -569,7 +578,12 @@ function group(tab) {
   inspector()
 }
 function switchTo(key) {
-  if (onPage) return
+  if (onPage || !Object.hasOwn(examples, key)) return
+  const url = new URL(location.href)
+  if (!url.searchParams.has('editor')) {
+    url.searchParams.set('demo', key)
+    window.history.replaceState(null, '', url)
+  }
   data().scroll = site.scrollTop
   current = key
   compare = false
@@ -757,6 +771,7 @@ function action(btn) {
   }
 }
 function hookEvents() {
+  $('demoPicker').onchange = (e) => switchTo(e.target.value)
   document.addEventListener('click', (e) => {
     const btn = e.target.closest('button')
     if (btn?.dataset.act) {
@@ -1004,7 +1019,7 @@ function advance() {
     [
       'Change its corner radius',
       () => {
-        edit('border-radius', '10px')
+        edit('border-radius', '24px')
         inspector()
       },
     ],
@@ -1012,8 +1027,9 @@ function advance() {
       'Match all buttons',
       () => {
         d.scope = 'Component'
-        edit('border-radius', '10px')
+        edit('border-radius', '24px')
         edit('background-color', '#144d37')
+        edit('color', '#ffffff')
         inspector()
         site.scrollTo({ top: site.scrollHeight, behavior: 'smooth' })
       },
@@ -1069,7 +1085,7 @@ function setupTour() {
     if (!tour || e.target.closest('#tour,#watch,#replay')) return
     stopTour(
       e.target.closest('#bench') &&
-        !e.target.closest('[data-site]') &&
+        !e.target.closest('[data-site],#demoPicker') &&
         !tour.original.undo.length &&
         !tour.original.snaps.length &&
         !tour.original.applied,

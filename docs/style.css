@@ -150,6 +150,9 @@ figcaption,
   font-size: 14px;
   font-weight: 520;
 }
+.top .brand img {
+  max-width: 136px;
+}
 .brand img,
 footer img {
   display: block;
@@ -775,6 +778,7 @@ body:has(.big) {
   margin-top: 36px;
 }
 .zoom {
+  width: 100%;
   padding: 12px;
   background: #f0f0f2;
   cursor: zoom-in;

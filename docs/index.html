@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#ffffff" />
     <meta
       name="description"
-      content="Try UX Studio, a visual editing skill for Codex and Claude Code. Edit six original sites, preview mobile layouts and install the local HTML editor."
+      content="Try UX Studio, a visual editing skill for Codex and Claude Code. Edit 11 example sites, preview mobile layouts and install the local HTML editor."
     />
     <title>UX Studio — Visual web editing for AI coding assistants</title>
     <link rel="canonical" href="https://essaghirm.github.io/ux-studio/" />
@@ -21,9 +21,10 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="assets/mark.svg" />
     <link rel="preload" href="assets/geist.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="assets/headphones.webp" as="image" />
+
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="demos.css" />
+    <link rel="stylesheet" href="showcase.css" />
     <script type="module" src="play.js"></script>
   </head>
   <body>
@@ -31,7 +32,7 @@
     <header class="top">
       <div class="wrap nav">
         <a href="#home" class="brand"
-          ><img src="assets/uxstudio-logo.svg" width="153" height="28" alt="UX Studio"
+          ><img src="assets/uxstudio-logo.svg" width="136" height="25" alt="UX Studio"
         /></a>
         <nav aria-label="Main">
           <a href="#playground">Playground</a><a href="#features">Features</a><a href="#install">Install</a
@@ -90,16 +91,32 @@
             <div id="bench">
               <div class="toolrow">
                 <div class="seg tabs" role="group" aria-label="Example website">
-                  <button data-site="shop" aria-pressed="true"><i data-icon="shopping-bag"></i>Store</button>
-                  <button data-site="pay" aria-pressed="false"><i data-icon="sparkle"></i>Payments</button>
-                  <button data-site="tasks" aria-pressed="false"><i data-icon="columns-2"></i>Tasks</button>
-                  <button data-site="bills" aria-pressed="false">
-                    <i data-icon="check-check"></i>Invoices
-                  </button>
-                  <button data-site="agency" aria-pressed="false">
-                    <i data-icon="grid-2x2"></i>Consulting
-                  </button>
-                  <button data-site="app" aria-pressed="false"><i data-icon="layers"></i>Projects</button>
+                  <button data-site="bootstrap" aria-pressed="true" aria-label="Bootstrap">
+                    <img width="16" height="16" src="assets/bootstrap-logo.svg" alt="" />Bootstrap</button
+                  ><button data-site="framework" aria-pressed="false" aria-label="Laravel style">
+                    <img width="16" height="16" src="assets/laravel.png" alt="" />Laravel</button
+                  ><button data-site="research" aria-pressed="false" aria-label="Anthropic style">
+                    <img width="16" height="16" src="assets/anthropic.png" alt="" />Anthropic</button
+                  ><select id="demoPicker" aria-label="Choose from all 11 examples">
+                    <option value="" disabled>All 11 sites</option>
+                    <optgroup label="Featured">
+                      <option value="bootstrap">Bootstrap</option>
+                      <option value="framework">Laravel style</option>
+                      <option value="research">Anthropic style</option>
+                    </optgroup>
+                    <optgroup label="Awwwards">
+                      <option value="lenis">Lenis</option>
+                      <option value="parallax">parallax.js</option>
+                    </optgroup>
+                    <optgroup label="Original demos">
+                      <option value="shop">Store</option>
+                      <option value="pay">Payments</option>
+                      <option value="tasks">Tasks</option>
+                      <option value="bills">Invoices</option>
+                      <option value="agency">Consulting</option>
+                      <option value="app">Projects</option>
+                    </optgroup>
+                  </select>
                 </div>
                 <div class="seg sizes" role="group" aria-label="Preview width">
                   <button data-size="desktop" aria-label="Desktop" aria-pressed="true">
@@ -125,7 +142,7 @@
                 <div class="stage">
                   <div
                     id="site"
-                    class="shop"
+                    class="bootstrap"
                     tabindex="0"
                     role="region"
                     aria-label="Editable sample"
@@ -143,8 +160,11 @@
             </div>
             <div class="hint">
               <span id="pickHelp"
-                ><i data-icon="mouse-pointer-click"></i>Pick an element. Use the inspector path to select its
-                container. Refresh clears edits.</span
+                ><i data-icon="mouse-pointer-click"></i
+                ><span id="demoHelp"
+                  >Pick an element. Use the inspector path to select its container. Refresh clears
+                  edits.</span
+                ></span
               ><button id="replay"><i data-icon="play"></i>Replay walkthrough</button>
             </div>
           </section>
@@ -167,6 +187,51 @@
             <p data-edit="Devices description">
               Share a design across widths, then override just the spacing or copy that needs to change on a
               phone.
+            </p>
+          </article>
+          <article data-edit="Theme card" data-group="Feature">
+            <i data-icon="palette"></i>
+            <h3 data-edit="Theme heading">Set global styles</h3>
+            <p data-edit="Theme description">
+              Change colors, fonts, spacing and corner radius across a page. Keep individual overrides where
+              you need them.
+            </p>
+          </article>
+          <article data-edit="Blocks card" data-group="Feature">
+            <i data-icon="plus"></i>
+            <h3 data-edit="Blocks heading">Add a section</h3>
+            <p data-edit="Blocks description">
+              Add pricing, an FAQ or a call to action. Select the new block to edit its copy and layout.
+            </p>
+          </article>
+          <article data-edit="Views card" data-group="Feature">
+            <i data-icon="panel-top-open"></i>
+            <h3 data-edit="Views heading">Work in two tabs</h3>
+            <p data-edit="Views description">
+              Open the full editor beside the page. Both views share your selection and edits while you
+              preview different screen sizes.
+            </p>
+          </article>
+          <article data-edit="States card" data-group="Feature">
+            <i data-icon="mouse-pointer-click"></i>
+            <h3 data-edit="States heading">Design interactions</h3>
+            <p data-edit="States description">
+              Select a button and switch between default, hover, focus and active states to style each one.
+            </p>
+          </article>
+          <article data-edit="Layers card" data-group="Feature">
+            <i data-icon="layers"></i>
+            <h3 data-edit="Layers heading">Find nested elements</h3>
+            <p data-edit="Layers description">
+              Search Layers by visible text. Follow the path from a heading to its card or the entire section.
+            </p>
+          </article>
+          <article data-edit="Assistant card" data-group="Feature">
+            <i data-icon="sparkles"></i>
+            <h3 data-edit="Assistant heading">Ask your assistant</h3>
+            <p data-edit="Assistant description">
+              Queue a request for the selected element. A connected local assistant can propose changes for
+              you to review.
             </p>
           </article>
           <article data-edit="Review card" data-group="Feature">
@@ -258,10 +323,78 @@
     </main>
     <footer class="wrap">
       <div id="credits">
+        <div class="licensed">
+          <h2>Open-source adaptations</h2>
+          <p>
+            These editable excerpts use adapted copy, layouts and typography. Buttons and forms are for
+            preview only.
+          </p>
+          <p>
+            <a href="https://getbootstrap.com/" target="_blank" rel="noopener noreferrer">Bootstrap</a> · ©
+            2011–2026 The Bootstrap Authors ·
+            <a
+              href="https://github.com/twbs/bootstrap/blob/8d9ee6c2fe5588d64be36acc3689d1a0862b3b00/site/src/components/home/MastHead.astro"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Source</a
+            >
+            · <a href="assets/bootstrap-license.txt" target="_blank" rel="noopener noreferrer">MIT code</a> ·
+            <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener noreferrer"
+              >CC BY 3.0 documentation</a
+            >
+          </p>
+          <p>
+            <a href="https://lenis.dev/" target="_blank" rel="noopener noreferrer">Lenis</a> · © 2024
+            darkroom.engineering · Design by Studio Freight ·
+            <a href="https://www.awwwards.com/sites/lenis-2" target="_blank" rel="noopener noreferrer"
+              >Awwwards</a
+            >
+            ·
+            <a
+              href="https://github.com/darkroomengineering/lenis/tree/435a9668a55e15f16c32d4e365e4b6ae870e9b89/website"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Source</a
+            >
+            · <a href="assets/lenis/LICENSE.txt" target="_blank" rel="noopener noreferrer">ISC and MIT</a>
+          </p>
+          <p>
+            <a href="https://wagerfield.github.io/parallax/" target="_blank" rel="noopener noreferrer"
+              >parallax.js</a
+            >
+            · Matthew Wagerfield and Claudio Guglieri ·
+            <a href="https://www.awwwards.com/sites/parallax-js" target="_blank" rel="noopener noreferrer"
+              >Awwwards</a
+            >
+            ·
+            <a
+              href="https://github.com/wagerfield/parallax/tree/a56df894f871311f00c5eedbfe4ef53a42ec90ba"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Source</a
+            >
+            · <a href="assets/parallax/LICENSE.txt" target="_blank" rel="noopener noreferrer">MIT</a>
+          </p>
+        </div>
         <div>
           <h2>Design references</h2>
-          <p>Six original demos. The links open the independent sites that inspired them.</p>
+          <p>
+            Eight original demos inspired by the sites below. Tab icons belong to their respective owners. UX
+            Studio is independent of these sites.
+          </p>
           <ul>
+            <li>
+              Framework ·
+              <a href="https://laravel.com/" target="_blank" rel="noopener noreferrer"
+                >Laravel <i data-icon="arrow-up-right"></i
+              ></a>
+            </li>
+            <li>
+              Research ·
+              <a href="https://www.anthropic.com/" target="_blank" rel="noopener noreferrer"
+                >Anthropic <i data-icon="arrow-up-right"></i
+              ></a>
+            </li>
             <li>
               Store ·
               <a target="_blank" rel="noopener noreferrer" href="https://www.apple.com/store"

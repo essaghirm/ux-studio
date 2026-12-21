@@ -6,7 +6,7 @@
 
 ## Select elements in the playground
 
-The [public playground](https://essaghirm.github.io/ux-studio/#playground) has six original English demos. Store, Payments, Tasks, Invoices, Consulting and Projects each keep a separate draft until you refresh. Reference links and photography credits are in the footer. No installation is needed.
+The [public playground](https://essaghirm.github.io/ux-studio/#playground) has 11 English examples. The featured tabs open a Bootstrap adaptation and original designs inspired by Laravel and Anthropic. Choose **All 11 sites** to explore Lenis, parallax.js, Store, Payments, Tasks, Invoices, Consulting and Projects. Each example keeps a separate draft until you refresh. Reference links and photography credits are in the footer. No installation is needed.
 
 - Click or tap text, a photo, a card or a dashboard item. Double-click text to select its copy in the inspector.
 - Use the path above the selected element to choose its parent card, grid or section. Option-click on Mac or Alt-click on Windows selects the immediate parent.

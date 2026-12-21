@@ -1,8 +1,48 @@
+import { showcase } from './showcase.js'
 // Only authored demo content is rendered here. Visitors' changes use textContent in play.js.
 export const photos = ['headphones', 'studio', 'speaker', 'earbuds', 'workspace'].map(
   (file) => 'assets/' + file + '.webp',
 )
 const examples = {
+  ...showcase,
+  framework: {
+    brand: 'Forgebay',
+    nav: ['Cloud', 'Frameworks', 'Docs', 'Community'],
+    end: 'Deploy on Cloud  ↗',
+    label: 'New release   /   Deploy Python and Node apps from one dashboard   →',
+    headline: 'Build your application.\nWe’ll run the servers.',
+    copy: 'Connect a repository, choose a region and push your first build. Forgebay handles the web servers, queues and database.',
+    cta: 'Deploy an app   ↗',
+    title: 'From local to live',
+    cards: [
+      ['Frameworks', 'Start with the tools your team already knows.'],
+      ['Cloud', 'Deploy each branch to its own environment.'],
+      ['Observability', 'Trace slow requests and check queue times.'],
+    ],
+    colors: ['#20201e', '#f8f8f6', '#fdfdfc', '#222220', '#454541', '#ffffff'],
+    visual: `<div class="dev-notes" data-edit="Developer notes">
+    <p data-edit="Framework note">Our open-source tools include a router, a test runner and a command line for local development.</p>
+    <p data-edit="Closing note">Start on your laptop. Scale when you’re ready.</p></div>`,
+  },
+  research: {
+    brand: 'MERIDIAN',
+    nav: ['News', 'Research', 'Policy', 'Company'],
+    end: 'Explore our work   ↗',
+    label: 'Field notes   /   01',
+    headline: 'Research for a changing planet.',
+    copy: 'We bring scientists and communities together to understand how a warmer world is reshaping the places we call home.',
+    cta: 'Read the report  →',
+    title: 'Latest research',
+    cards: [
+      ['Living shorelines', 'How coastal forests adapt to rising tides.'],
+      ['Night heat', 'Mapping the warmest blocks after sunset.'],
+      ['High water', 'A field guide to river restoration.'],
+    ],
+    colors: ['#faf8f3', '#efeee9', '#faf9f5', '#25251f', '#423f3a', '#131411'],
+    visual: `<div class="journal-cover" data-edit="Report cover">
+     <small data-edit="Report series">New report</small><strong data-edit="Report title"><span data-edit="Title line">The shape</span><br><span data-edit="Subtitle">of winter</span></strong></div>`,
+  },
+
   shop: {
     brand: 'Hiwave',
     nav: ['Headphones', 'Speakers', 'Earbuds', 'Support'],
@@ -120,13 +160,16 @@ const examples = {
 export { examples }
 
 export function sample(s) {
-  return `<div class="sample">
+  if (s.markup) return `<div class="sample">${s.markup}</div>`
+  const framework = s === examples.framework
+  const label = `<small data-edit="Label">${s.label}</small>`
+  return `<div class="sample">${framework ? label : ''}
   <div class="samplebar" data-zone="navigation" data-edit="Navigation">
    <strong data-edit="Brand">${s.brand}</strong><div class="slinks" data-edit="Links">${s.nav.map((v, i) => `<span data-edit="Nav ${i + 1}" data-group="Link">${v}</span>`).join('')}</div><span class="bag" data-edit="Account">${s.end}</span>
   </div>
   <section class="pitch" data-zone="banner" data-edit="Banner">
-    <article data-edit="Hero layout"><small data-edit="Label">${s.label}</small><h2 data-edit="Headline">${s.headline}</h2><p data-edit="Description">${s.copy}</p><span class="buy" data-group="Button" data-edit="Button">${s.cta}</span></article>
-    ${s.visual}
+    <article data-edit="Hero layout">${framework ? '' : label}<h2 data-edit="Headline">${s.headline}</h2><p data-edit="Description">${s.copy}</p>${framework ? s.visual : ''}<span class="buy" data-group="Button" data-edit="Button">${s.cta}</span></article>
+    ${framework ? '' : s.visual}
   </section>
   <section class="offer" data-zone="cards" data-edit="Collection">
     <h3 data-edit="Section heading">${s.title}</h3><div class="items" data-edit="Card layout">
