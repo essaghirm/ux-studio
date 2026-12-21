@@ -80,7 +80,7 @@ function receive(next) {
     error(message);
   }
   $('title').textContent = next.title;
-  document.title = next.title + ' · Site Studio';
+  document.title = next.title + ' · UX Studio';
   if (moved) {
     flush();
     $('scope').value = 'element';
@@ -430,13 +430,78 @@ for (const [name,props] of Object.entries(groups)) {
     }
   }
 }
+
+const themeControls = new Map()
+const themeRows = {
+ 'Colors':{primary:'Primary',secondary:'Secondary',canvas:'Canvas',ink:'Body text',title:'Headings',contrast:'Button text',link:'Links'},
+ 'Typography':{bodyFont:'Body font',headingFont:'Heading font',bodySize:'Body size',titleSize:'Heading size',weight:'Weight',leading:'Line height',tracking:'Tracking'},
+ 'Spacing and layout':{margin:'Margin',padding:'Padding',gap:'Gap',width:'Max width',sectionSpace:'Sections',cardSpace:'Cards',buttonSpace:'Buttons'},
+ 'Borders and effects':{radius:'Radius',stroke:'Border color',thickness:'Thickness',line:'Border style',shadow:'Shadow'}
+}
+function setToken(prop,value,rev){
+ if(!state||original)return
+ const device=$('themeDevice').value
+ if(value && !prop.startsWith('--')){
+  const property={bodyFont:'font-family',headingFont:'font-family',bodySize:'font-size',titleSize:'font-size',weight:'font-weight',leading:'line-height',tracking:'letter-spacing',margin:'margin',gap:'gap',width:'max-width',sectionSpace:'padding',cardSpace:'padding',buttonSpace:'padding',padding:'padding',radius:'border-radius',thickness:'border-width',line:'border-style',shadow:'box-shadow'}[prop]||'color'
+  if(!CSS.supports(property,value))return error('Check the value for '+property+' including its units.')
+ }
+ send('theme',{prop,value,device},rev)
+}
+function tokenRow(prop,title,parent,color){
+ const row=node('div','',parent);row.className='field'
+ const label=node('label',title,row);label.htmlFor='theme-'+prop
+ const picker=color?node('input','',row):null
+ const field=node('input','',row)
+ field.id=label.htmlFor;field.placeholder=color?'#245841':(prop.endsWith('Font')?'Georgia':prop==='shadow'?'0 2px 8px #0002':prop==='line'?'solid':prop==='weight'?'600':prop==='leading'?'1.5':'16px')
+ if(prop.startsWith('--'))field.placeholder='CSS value'
+ const reset=node('button','',row);reset.ariaLabel='Reset '+title;icon(reset,'reset')
+ for(const el of [field,picker].filter(Boolean)){
+  el.onpointerdown=el.onfocus=()=>{el._rev=state?.rev;el._range=$('themeDevice').value}
+  el.onchange=()=>{
+    if(el._range!==$('themeDevice').value||el._rev!==state.rev){error('Theme changed. Review before retrying.');return}
+    const v=el.value.trim();if(picker&&el===picker)field.value=v
+    if(el===field && picker && /^#[\da-f]{6}$/i.test(v))picker.value=v
+    setToken(prop,v,el._rev)
+  }
+ }
+ if(picker){picker.type='color';picker.ariaLabel=title+' picker'}
+ reset.onclick=()=>setToken(prop,'',state.rev)
+ themeControls.set(prop,{field,picker})
+}
+for(const [group,items] of Object.entries(themeRows)){
+ const box=node('details','',$('themeFields'));box.open=group==='Colors'
+ node('summary',group,box)
+ for(const [prop,title] of Object.entries(items))tokenRow(prop,title,box,group==='Colors'||prop==='stroke')
+}
+function refreshTheme(){
+ if(!state)return
+ const range=$('themeDevice').value
+ for(const change of state.theme||[]){
+  if(change.prop.startsWith('--')&&!themeControls.has(change.prop))tokenRow(change.prop,change.prop,$('customFields'),false)
+ }
+ for(const [prop,{field,picker}] of themeControls){
+  const value=state.theme?.find(v=>v.device===range&&v.prop===prop)?.value||''
+  if(document.activeElement!==field)field.value=value
+  if(picker&&document.activeElement!==picker)picker.value=/^#[a-f\d]{6}$/i.test(value)?value:'#ffffff'
+ }
+}
+$('themeDevice').onchange=refreshTheme
+$('newToken').onclick=()=>{
+ const key=$('varName').value.trim(),value=$('varValue').value.trim()
+ if(!/^--[a-zA-Z_][\w-]{0,59}$/.test(key)||!value)return error('Enter a variable such as --brand with a CSS value.')
+ setToken(key,value,state.rev)
+}
+$('resetTheme').onclick=()=>send('themeReset',{device:$('themeDevice').value})
+
+
 function render() {
+  refreshTheme();
   if (!state) return;
   status();
   markTree();
   outline();
   const el = selected();
-  $('target').hidden = page==='changes' || !el;
+  $('target').hidden = page==='changes' || page==='theme' || !el;
   $('empty').hidden = !!el;
   $('fields').hidden = !el;
   if (!el) return;
@@ -571,7 +636,7 @@ inspector(!full || !narrow.matches);
 sync().catch(e=>error(e.message));
 const stream = new EventSource('events');
 stream.onmessage = e => receive(JSON.parse(e.data));
-stream.onerror = () => error('Disconnected. Reconnecting to Site Studio…');
+stream.onerror = () => error('Disconnected. Reconnecting to UX Studio…');
 stream.onopen = () => {
   if ($('error').textContent.includes('Disconnected.')) error('');
 };

@@ -5,8 +5,8 @@ import path from 'node:path'
 import os from 'node:os'
 import {execFile} from 'node:child_process'
 import {promisify} from 'node:util'
-import {start} from '../site-studio/scripts/studio.mjs'
-import {Project} from '../site-studio/scripts/session.mjs'
+import {start} from '../ux-studio/scripts/studio.mjs'
+import {Project} from '../ux-studio/scripts/session.mjs'
 const src='<!doctype html><html><head></head><body><section><button class="buy">Order</button><button class="buy">Other</button></section></body></html>'
 function setup(t){
  const dir=fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()),'studio-test-'))
@@ -62,7 +62,7 @@ test('local assistant reads requests and can only stage revisions',async t=>{
  const run=async(op,payload)=>{
    const input=path.join(dir,'input.json')
    if(payload)fs.writeFileSync(input,JSON.stringify(payload))
-   const {stdout}=await promisify(execFile)(process.execPath,['site-studio/scripts/agent.mjs',op,file,input,'--data',dataRoot])
+   const {stdout}=await promisify(execFile)(process.execPath,['ux-studio/scripts/agent.mjs',op,file,input,'--data',dataRoot])
    return JSON.parse(stdout)
  }
  const c=await run('context');assert.match(c.html,/data-studio-id/)
@@ -87,7 +87,7 @@ test('chat proposal is limited to the selected node, atomically rejects invalid 
 test('MCP stdio reads the local queue and stages edits but cannot Apply',async t=>{
  const {file,dataRoot}=setup(t),s=await start(file,{dataRoot});t.after(s.close)
  const {spawn}=await import('node:child_process')
- const child=spawn(process.execPath,['site-studio/scripts/mcp.mjs',file,'--data',dataRoot])
+ const child=spawn(process.execPath,['ux-studio/scripts/mcp.mjs',file,'--data',dataRoot])
  let stdout=''
  child.stdout.on('data',b=>stdout+=b)
  const result=new Promise(resolve=>child.on('close',resolve))

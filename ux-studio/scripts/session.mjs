@@ -7,7 +7,14 @@ import { render } from './html.mjs';
 
 const hash = data => createHash('sha256').update(data).digest('hex');
 export function storeFor(file, dataRoot) {
-  return path.join(path.resolve(dataRoot || process.env.SITE_STUDIO_DATA || path.join(os.homedir(),'.local/state/site-studio')), hash(fs.realpathSync(file)));
+  const id = hash(fs.realpathSync(file));
+  const root = dataRoot || process.env.UX_STUDIO_DATA || process.env.SITE_STUDIO_DATA;
+  if (root) return path.join(path.resolve(root), id);
+  // Keep using each existing project's state in place, including its session lock.
+  const parent = path.join(os.homedir(), '.local/state');
+  const previous = path.join(parent, 'site-studio', id);
+  const current = path.join(parent, 'ux-studio', id);
+  return fs.existsSync(previous) && !fs.existsSync(current) ? previous : current;
 }
 export function writeAtomic(file, content, mode=0o600, check=()=>{}) {
   const tmp=path.join(path.dirname(file),'.studio-'+randomUUID());
@@ -106,7 +113,7 @@ export class Project {
     const before=new Set(s.applied.map(a=>JSON.stringify(a)));
     const delta=s.draft.filter(a=>!before.has(JSON.stringify(a))).map(describe);
     if(dirty&&delta.length===0) delta.push('Restore earlier values');
-    return {title:this.options.file,rev:s.rev,version:s.version,selected:s.selected,dirty,
+    return {theme:s.draft.filter(e=>e.type==="theme"),title:this.options.file,rev:s.rev,version:s.version,selected:s.selected,dirty,
       undo:!!s.undo.length,redo:!!s.redo.length,snapshots:s.snapshots.map(({id,name})=>({id,name})),
       changes:delta,requests:s.requests,message:s.message,singlePage:this.options.singlePage};
   }
@@ -139,6 +146,13 @@ export class Project {
       if(!this.ids.has(id)) bad('Selection no longer available.');
     };
     switch(a.type){
+      case 'themeReset':case 'theme':{
+        if(agent||!['all','phone','tablet','desktop'].includes(a.device))bad('Invalid theme request')
+        const changes=s.draft.filter(e=>e.type!=='theme'||e.device!==a.device||(a.type==='theme'&&e.prop!==a.prop))
+        if(a.type==='theme'&&a.value!=='')changes.push({type:'theme',prop:a.prop,device:a.device,value:a.value})
+        if(JSON.stringify(changes)===JSON.stringify(s.draft))bad('No theme changes to reset.')
+        stage(changes);n.message='Page theme updated';break
+      }
       case 'select':
         if(a.id!==null) checkId(a.id);
         n.selected=a.id;break;

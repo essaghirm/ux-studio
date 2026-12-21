@@ -109,7 +109,7 @@ export async function start(file,{port=0,singlePage=false,dataRoot,fresh=false}=
     await new Promise((ok,fail)=>{server.once('error',fail);server.listen(port,'127.0.0.1',ok)});
     host='127.0.0.1:'+server.address().port;origin='http://'+host;
     writeAtomic(lock,JSON.stringify({pid:process.pid,url:origin,agentKey}));
-    writeAtomic(launch,'<!doctype html><meta name="referrer" content="no-referrer"><meta http-equiv="refresh" content="0;url='+origin+prefix+'/"><title>Opening Site Studio</title>');
+    writeAtomic(launch,'<!doctype html><meta name="referrer" content="no-referrer"><meta http-equiv="refresh" content="0;url='+origin+prefix+'/"><title>Opening UX Studio</title>');
   }catch(e){server.close();fs.rmSync(lock,{force:true});throw e}
   const heartbeat=setInterval(()=>{for(const t of tabs)t.write(': ping\n\n')},15000);
   const close=()=>{clearInterval(heartbeat);for(const t of tabs)t.end();server.close();server.closeAllConnections();fs.rmSync(launch,{force:true});fs.rmSync(lock,{force:true})};
@@ -127,7 +127,7 @@ async function run(){
   const {values:v,positionals:[arg]}=parseArgs({allowPositionals:true,options:{open:{type:'boolean'},port:{type:'string'},data:{type:'string'},fresh:{type:'boolean'},'single-page':{type:'boolean'},help:{type:'boolean'}}});
   if(!arg||v.help){console.log('node studio.mjs FILE.html [--open] [--port 0] [--data PRIVATE_DIRECTORY] [--single-page] [--fresh]');return}
   const {origin,launch,close}=await start(arg,{dataRoot:v.data,port:Number(v.port||0),singlePage:v['single-page'],fresh:v.fresh});
-  console.log('Site Studio  '+origin+'\nOpen local file  '+launch+'\nLocal only. Press Ctrl-C to stop.');
+  console.log('UX Studio  '+origin+'\nOpen local file  '+launch+'\nLocal only. Press Ctrl-C to stop.');
   if(v.open)openLauncher(launch);
   for(const signal of ['SIGTERM','SIGINT'])process.once(signal,()=>{close();process.exit(0)});
 }

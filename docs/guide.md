@@ -1,6 +1,14 @@
-# Using Site Studio
+# Using UX Studio
 
-[Overview](../README.md) · [Feature list](features.md) · [Report a problem](https://github.com/essaghirm/site-studio/issues/new/choose)
+[Overview](../README.md) · [Feature list](features.md) · [Report a problem](https://github.com/essaghirm/ux-studio/issues/new/choose)
+
+**Upgrading from Site Studio?** Follow the [migration guide](migration.md) before installing.
+
+## Try global styles
+
+Open the [playground](https://essaghirm.github.io/ux-studio/), pick an example and choose **Theme**. Set **Devices** to **All** for shared values. Change the primary color, then adjust margins, padding and gaps under **Spacing & layout**. Section, card and button padding can override general padding. Inspect multiple widths and review **Changes**. The public demo keeps edits in your browser. Its AI suggestions are simulated.
+
+In the installed editor, **Theme** also accepts project CSS variables such as `--brand`. Check which components use the variable. Presets target common HTML elements and classes. Existing inline rules and project styles may take precedence. Use **Apply** to write the reviewed result to your local file.
 
 ## Choose your setup
 
@@ -13,19 +21,19 @@ For a new installation, choose **one** command. You need Node.js, npm and Git. T
 **Codex**
 
 ```sh
-npx --yes skills@1.12.1 add essaghirm/site-studio --skill site-studio -g -a codex -y
+npx --yes skills@1.12.1 add essaghirm/ux-studio --skill ux-studio -g -a codex -y
 ```
 
 **Claude Code**
 
 ```sh
-npx --yes skills@1.12.1 add essaghirm/site-studio --skill site-studio -g -a claude-code -y
+npx --yes skills@1.12.1 add essaghirm/ux-studio --skill ux-studio -g -a claude-code -y
 ```
 
 **Both**
 
 ```sh
-npx --yes skills@1.12.1 add essaghirm/site-studio --skill site-studio -g -a codex -a claude-code -y
+npx --yes skills@1.12.1 add essaghirm/ux-studio --skill ux-studio -g -a codex -a claude-code -y
 ```
 
 The [Skills CLI](https://github.com/vercel-labs/skills) retrieves the current repository version. To opt out of its telemetry, run `export DISABLE_TELEMETRY=1` first in a macOS or Linux shell. For a fixed version, use the ZIP below.
@@ -33,18 +41,18 @@ The [Skills CLI](https://github.com/vercel-labs/skills) retrieves the current re
 Start a new conversation after installing. Copy one of these requests.
 
 ```text
-$site-studio Open the disposable demo. Keep the local editor running. Show me how to change the main button and review the source diff.
+$ux-studio Open the disposable demo. Keep the local editor running. Show me how to change the main button and review the source diff.
 ```
 
 ```text
-/site-studio Inspect this project and tell me which source file owns the homepage. Open a local copy if it is static HTML. For a framework, explain the source changes separately.
+/ux-studio Inspect this project and tell me which source file owns the homepage. Open a local copy if it is static HTML. For a framework, explain the source changes separately.
 ```
 
 See [Codex skill locations](https://developers.openai.com/codex/skills/) and [Claude Code skills](https://code.claude.com/docs/en/skills) for manual setup. If the assistant lacks shell access, use the standalone method.
 
 ### Standalone editor
 
-1. Download [site-studio.zip](https://github.com/essaghirm/site-studio/releases/download/v0.1.0-beta.1/site-studio.zip). Review the files, then extract the archive.
+1. Download [ux-studio.zip](https://github.com/essaghirm/ux-studio/releases/download/v0.2.0-beta.1/ux-studio.zip). Review the files, then extract the archive.
 2. Open a terminal in the folder containing `SKILL.md` and `scripts`. Run `node scripts/demo.mjs`. On macOS you can also use `scripts/launch.command` and choose **Try demo**.
 3. Keep the terminal open. If your browser does not launch automatically, open the local `launch.html` file printed in the terminal. The address is private. Stop the server with Control-C.
 
@@ -74,12 +82,12 @@ Only add `--single-page` when the whole site is one file. Relaunch with the same
 **Active local agent** · Select an element, open **AI**, write “Make the button navy with white text and 12 px corners”, then choose **Queue request**. Ask the assistant that opened the file to process it.
 
 ```text
-Use Site Studio to read my pending request for the current project, propose a change in the shared draft and leave Apply to me.
+Use UX Studio to read my pending request for the current project, propose a change in the shared draft and leave Apply to me.
 ```
 
-The assistant must be active and able to read the local session. Queueing a request does not wake a closed chat. For the gallery demo, the agent should use the printed gallery file path and its sibling `private` folder as `--data`. [Agent commands](../site-studio/references/editor.md) · [MCP setup](../site-studio/references/assistant.md)
+The assistant must be active and able to read the local session. Queueing a request does not wake a closed chat. For the gallery demo, the agent should use the printed gallery file path and its sibling `private` folder as `--data`. [Agent commands](../ux-studio/references/editor.md) · [MCP setup](../ux-studio/references/assistant.md)
 
-**ChatGPT, Claude and other chats** · If [ChatGPT](https://help.openai.com/en/articles/20001066-skills-in-chatgpt) or [Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude) allows custom uploads in your workspace, import [site-studio-chat.zip](https://github.com/essaghirm/site-studio/releases/download/v0.1.0-beta.1/site-studio-chat.zip). Otherwise paste the [portable instructions](chat-prompt.md). The visual editor still runs on your computer.
+**ChatGPT, Claude and other chats** · If [ChatGPT](https://help.openai.com/en/articles/20001066-skills-in-chatgpt) or [Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude) allows custom uploads in your workspace, import [ux-studio-chat.zip](https://github.com/essaghirm/ux-studio/releases/download/v0.2.0-beta.1/ux-studio-chat.zip). Otherwise paste the [portable instructions](chat-prompt.md). The visual editor still runs on your computer.
 
 1. In **AI**, describe your edit, choose **Copy prompt**, review the selection and remove private information before sharing.
 2. Paste the prompt into chat. Copy the JSON reply into **Paste proposal** in the editor.
@@ -88,7 +96,7 @@ The assistant must be active and able to read the local session. Queueing a requ
 ### Start a new site
 
 ```text
-Use Site Studio to plan a bilingual portfolio for an architecture practice. Ask which parts of my reference and brand guide to follow. Recommend a stack, draft the sitemap and homepage copy, then make an editable static prototype. Keep it local.
+Use UX Studio to plan a bilingual portfolio for an architecture practice. Ask which parts of my reference and brand guide to follow. Recommend a stack, draft the sitemap and homepage copy, then make an editable static prototype. Keep it local.
 ```
 
 ## Troubleshooting
@@ -104,6 +112,6 @@ Use Site Studio to plan a bilingual portfolio for an architecture practice. Ask 
 
 ### Update or remove
 
-Stop running sessions and back up local changes inside the installed skill. To update a CLI install, repeat its install command without `-y` and review any replacement prompt. To remove it, run `npx skills@1.12.1 remove site-studio -g` and review the selected agents. Omit `-g` for a project install. For a manual installation, remove only the skill folder you added.
+Stop running sessions and back up local changes inside the installed skill. To update a CLI install, repeat its install command without `-y` and review any replacement prompt. To remove it, run `npx skills@1.12.1 remove ux-studio -g` and review the selected agents. Omit `-g` for a project install. For a manual installation, remove only the skill folder you added.
 
-Regular project drafts and snapshots live in `~/.local/state/site-studio` by default. The demo uses a temporary directory. Removing the skill leaves project files and draft data in place. Keep session addresses, files, private launchers and source content out of screenshots and public issues.
+Regular project drafts and snapshots live in `~/.local/state/ux-studio` by default. Upgraded projects keep their previous state directory. The demo uses a temporary directory. Removing the skill leaves project files and draft data in place. Keep session addresses, files, private launchers and source content out of screenshots and public issues.

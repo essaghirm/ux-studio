@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta
+      name="description"
+      content="Try UX Studio, a visual editing skill for Codex and Claude Code. Edit three sample sites, preview mobile layouts and install the local HTML editor."
+    />
+    <title>UX Studio — Visual web editing for AI coding assistants</title>
+    <link rel="canonical" href="https://essaghirm.github.io/ux-studio/" />
+    <meta property="og:title" content="UX Studio — Edit visually. Build with AI." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://essaghirm.github.io/ux-studio/" />
+    <meta property="og:image" content="https://essaghirm.github.io/ux-studio/assets/preview.png" />
+    <meta
+      property="og:description"
+      content="Pick an element, change its design and preview the result. Try the browser playground or install UX Studio for your coding assistant."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="assets/mark.svg" />
+    <link rel="preload" href="assets/geist.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/audio.webp" as="image" />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="play.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#playground">Skip to playground</a>
+    <header class="top">
+      <div class="wrap nav">
+        <a href="#home" class="brand"
+          ><img src="assets/uxstudio-logo.svg" width="153" height="28" alt="UX Studio"
+        /></a>
+        <nav aria-label="Main">
+          <a href="#playground">Playground</a><a href="#features">Features</a><a href="#install">Install</a
+          ><a href="https://github.com/essaghirm/ux-studio/blob/main/docs/guide.md"
+            >Docs <i data-icon="arrow-up-right"></i
+          ></a>
+        </nav>
+        <div class="actions">
+          <a class="git" href="https://github.com/essaghirm/ux-studio" aria-label="UX Studio on GitHub"
+            ><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+              <path
+                d="M12 .6a11.8 11.8 0 0 0-3.7 23c.59.1.81-.26.81-.56v-2.1c-3.27.72-3.96-1.4-3.96-1.4-.54-1.36-1.31-1.72-1.31-1.72-1.07-.73.08-.72.08-.72 1.19.08 1.81 1.22 1.81 1.22 1.05 1.8 2.76 1.28 3.43.98.11-.76.41-1.28.75-1.57-2.62-.3-5.38-1.31-5.38-5.84 0-1.29.46-2.35 1.22-3.18-.12-.3-.53-1.5.12-3.13 0 0 1-.32 3.25 1.21a11.5 11.5 0 0 1 5.92 0c2.26-1.53 3.25-1.21 3.25-1.21.65 1.63.24 2.83.12 3.13.76.83 1.22 1.89 1.22 3.18 0 4.54-2.76 5.54-5.4 5.83.43.37.8 1.09.8 2.2v3.12c0 .3.22.66.82.55A11.8 11.8 0 0 0 12 .6Z"
+              /></svg
+            ><span>GitHub</span></a
+          >
+          <button class="dark" id="editPage"><i data-icon="mouse-pointer-2"></i>Edit this page</button>
+          <button id="mobile" aria-label="Toggle navigation" aria-expanded="false">
+            <i data-icon="menu"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main id="home">
+      <div class="intro">
+        <div class="wrap">
+          <section class="hero" data-zone="intro">
+            <a class="badge" href="https://github.com/essaghirm/ux-studio/releases/tag/v0.2.0-beta.1"
+              ><span></span>Public beta <b>·</b> v0.2 <i data-icon="arrow-right"></i
+            ></a>
+            <h1 data-edit="Headline">
+              <span data-edit="Opening line">Edit visually.</span>
+              <em data-edit="Accent line">Build with AI.</em>
+            </h1>
+            <p data-edit="Introduction">
+              A visual editing skill for Codex and Claude Code. Select any element, fine-tune the design and
+              review the code before you apply.
+            </p>
+            <div class="cta">
+              <button
+                id="command"
+                class="dark"
+                data-copy="npx skills add essaghirm/ux-studio"
+                title="Copy installation command"
+              >
+                <i data-icon="terminal"></i><code>npx skills add essaghirm/ux-studio</code
+                ><i data-icon="copy"></i>
+              </button>
+              <button class="light" id="watch"><i data-icon="circle-play"></i>Watch demo</button>
+            </div>
+          </section>
+          <section id="playground" aria-label="Interactive playground">
+            <noscript
+              >Turn on JavaScript to try the interactive playground. The installation guide and downloads are
+              below.</noscript
+            >
+            <div id="bench">
+              <div class="toolrow">
+                <div class="seg tabs" role="group" aria-label="Example website">
+                  <button data-site="shop" aria-pressed="true">
+                    <i data-icon="shopping-bag"></i>E-commerce
+                  </button>
+                  <button data-site="agency" aria-pressed="false">
+                    <i data-icon="building-2"></i>Corporate
+                  </button>
+                  <button data-site="app" aria-pressed="false">
+                    <i data-icon="layout-dashboard"></i>SaaS
+                  </button>
+                </div>
+                <div class="seg sizes" role="group" aria-label="Preview width">
+                  <button data-size="desktop" aria-label="Desktop" aria-pressed="true">
+                    <i data-icon="monitor"></i>
+                  </button>
+                  <button data-size="tablet" aria-label="Tablet" aria-pressed="false">
+                    <i data-icon="tablet"></i>
+                  </button>
+                  <button data-size="phone" aria-label="Phone" aria-pressed="false">
+                    <i data-icon="smartphone"></i>
+                  </button>
+                </div>
+                <div class="tools">
+                  <button data-act="undo" aria-label="Undo"><i data-icon="undo-2"></i></button>
+                  <button data-act="redo" aria-label="Redo"><i data-icon="redo-2"></i></button>
+                  <button data-act="reset" aria-label="Reset example"><i data-icon="rotate-ccw"></i></button>
+                  <button data-act="expand" aria-label="Expand playground" aria-pressed="false">
+                    <i data-icon="expand"></i>
+                  </button>
+                </div>
+              </div>
+              <div class="workspace">
+                <div class="stage">
+                  <div id="site" class="shop" tabindex="0" role="region" aria-label="Editable sample"></div>
+                  <div id="tour" hidden>
+                    <button id="pause" aria-label="Pause walkthrough"><i data-icon="pause"></i></button
+                    ><span></span
+                    ><button id="stop" aria-label="End walkthrough"><i data-icon="x"></i></button>
+                  </div>
+                </div>
+                <div id="dock"></div>
+              </div>
+            </div>
+            <div class="hint">
+              <span
+                ><i data-icon="mouse-pointer-click"></i> Select an element to edit it. Refresh clears your
+                drafts.</span
+              ><button id="replay"><i data-icon="play"></i>Replay walkthrough</button>
+            </div>
+          </section>
+        </div>
+      </div>
+      <section class="wrap section" id="features" data-zone="features">
+        <p class="over" data-edit="Features label">The workflow</p>
+        <h2 data-edit="Features title" data-group="Heading">From a click to a code change.</h2>
+        <div class="grid" data-edit="Feature layout">
+          <article data-edit="Selection card" data-group="Feature">
+            <i data-icon="square-dashed-mouse-pointer"></i>
+            <h3 data-edit="Selection heading">Select precisely</h3>
+            <p data-edit="Selection description">
+              Adjust one button, match a group of cards or change the headings across a page.
+            </p>
+          </article>
+          <article data-edit="Devices card" data-group="Feature">
+            <i data-icon="columns-2"></i>
+            <h3 data-edit="Devices heading">Compare screen sizes</h3>
+            <p data-edit="Devices description">
+              Share a design across widths, then override just the spacing or copy that needs to change on a
+              phone.
+            </p>
+          </article>
+          <article data-edit="Review card" data-group="Feature">
+            <i data-icon="history"></i>
+            <h3 data-edit="Review heading">Review before saving</h3>
+            <p data-edit="Review description">
+              Save a snapshot and compare versions. In the local editor, read the source diff and choose Apply
+              to write the file.
+            </p>
+          </article>
+        </div>
+        <a class="textlink" href="https://github.com/essaghirm/ux-studio/blob/main/docs/features.md"
+          >Explore all features <i data-icon="arrow-up-right"></i
+        ></a>
+      </section>
+      <section id="examples" class="wrap section" data-zone="examples">
+        <p class="over" data-edit="Examples label">Inside the local editor</p>
+        <h2 data-edit="Examples title" data-group="Heading">See it on real pages.</h2>
+        <p class="lede" data-edit="Examples description">
+          These examples use local snapshots of public websites. The original sites were unchanged.
+        </p>
+        <div class="duo">
+          <figure>
+            <button class="zoom" aria-label="View Allbirds example">
+              <img
+                src="allbirds.png"
+                alt="The local inspector changes the corner radius of the Allbirds shop button"
+                loading="lazy"
+                width="1718"
+                height="890"
+              />
+            </button>
+            <figcaption>
+              <a href="https://www.allbirds.com/">Allbirds <i data-icon="arrow-up-right"></i></a>
+              <span data-edit="Store example">Refine a storefront button.</span>
+            </figcaption>
+          </figure>
+          <figure>
+            <button class="zoom" aria-label="View Vercel example">
+              <img
+                src="vercel.png"
+                alt="A design request for the Deploy now button in the Vercel homepage snapshot"
+                loading="lazy"
+                width="1718"
+                height="890"
+              />
+            </button>
+            <figcaption>
+              <a href="https://vercel.com/">Vercel <i data-icon="arrow-up-right"></i></a>
+              <span data-edit="Corporate example">Ask an agent for a change.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+      <section id="install" class="section wrap" data-zone="install">
+        <div>
+          <p class="over" data-edit="Installation label">Get started</p>
+          <h2 data-edit="Install title" data-group="Heading">Edit your own site.</h2>
+          <p class="lede" data-edit="Install description">
+            Work on one local HTML file at a time. The inspector runs on your computer. Site scripts and
+            remote assets stay disabled in the preview.
+          </p>
+          <a class="textlink" href="https://github.com/essaghirm/ux-studio/blob/main/docs/migration.md"
+            >Upgrading from Site Studio? <i data-icon="arrow-up-right"></i
+          ></a>
+        </div>
+        <div class="installbox">
+          <div class="seg" role="group" aria-label="Installation method">
+            <button data-install="terminal" aria-pressed="true">Terminal</button
+            ><button data-install="assistant" aria-pressed="false">AI assistant</button
+            ><button data-install="chat" aria-pressed="false">Chat</button>
+          </div>
+          <div id="method">
+            <p>Use Node.js 22.12+ and Git. Run the command and choose your assistant.</p>
+            <code>npx skills add essaghirm/ux-studio</code>
+          </div>
+          <div class="downloads">
+            <a href="https://github.com/essaghirm/ux-studio/releases/download/v0.2.0-beta.1/ux-studio.zip"
+              ><i data-icon="download"></i>Editor ZIP</a
+            ><a
+              href="https://github.com/essaghirm/ux-studio/releases/download/v0.2.0-beta.1/ux-studio-chat.zip"
+              ><i data-icon="download"></i>Chat ZIP</a
+            ><a href="https://github.com/essaghirm/ux-studio/blob/main/docs/guide.md"
+              >Guide <i data-icon="arrow-up-right"></i
+            ></a>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap">
+      <a href="#home"><img src="assets/uxstudio-logo.svg" width="120" height="22" alt="UX Studio" /></a
+      ><a href="https://github.com/essaghirm/ux-studio/issues/new/choose">Feedback</a
+      ><a href="https://github.com/essaghirm/ux-studio">GitHub</a
+      ><a href="https://innovancy.com/en/"
+        >Built by <strong>Innovancy</strong> <i data-icon="arrow-up-right"></i
+      ></a>
+    </footer>
+    <div id="floating" hidden></div>
+    <dialog id="lightbox" aria-label="Screenshot">
+      <button autofocus aria-label="Close image"><i data-icon="x"></i></button><img alt="" />
+    </dialog>
+    <dialog id="sheet" aria-labelledby="sheetTitle">
+      <button aria-label="Close dialog"><i data-icon="x"></i></button>
+      <h3 id="sheetTitle"></h3>
+      <div id="sheetBody"></div>
+    </dialog>
+    <div id="toast" role="status"></div>
+  </body>
+</html>

@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { parse } from '../site-studio/scripts/parser.mjs'
-import { render } from '../site-studio/scripts/html.mjs'
+import { parse } from '../ux-studio/scripts/parser.mjs'
+import { render } from '../ux-studio/scripts/html.mjs'
 
 const source = `<!doctype html>
 <html><head><title>A</title></head><body>
@@ -169,4 +169,15 @@ test('scoped styles reserve keys on skipped subtrees and reject reused ambiguous
   assert.match(result,/\[data-style-key="v-e0--"\]\{color:red/)
   assert.ok(result.endsWith(skipped))
   assert.throws(() => render('<button data-style-key="v-e0">Go</button>' + skipped,changes),/duplicate/)
+})
+
+test('global theme validates values and applies component spacing after general padding', () => {
+  const theme = (prop, value) => ({type:'theme', prop, value, device:'all'})
+  const out = render(source, [theme('buttonSpace','8px'), theme('padding','16px')])
+  assert.ok(out.includes('--ux-padding:16px'))
+  assert.ok(out.indexOf('--ux-button-space:8px') > out.indexOf('--ux-padding:16px'))
+  for (const change of [theme('unknown','red'), theme('--brand','red;}body{color:blue'),
+    theme('primary','url(https://example.com/a)'), {...theme('radius','8px'),device:'invalid'}]) {
+    assert.throws(() => render(source, [change]))
+  }
 })

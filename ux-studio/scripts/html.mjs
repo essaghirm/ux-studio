@@ -155,6 +155,45 @@ function writeText(item, rules) {
   patch(doc,start,end,html)
 }
 
+// Each token is independent. The low-specificity defaults let scoped inspector edits win.
+const themeGroups = {
+  primary:['background-color','button,.btn,.button,.action,[role="button"],input[type=submit]'],
+  secondary:['background-color','article,.card,.panel,aside,[data-surface]'],
+  canvas:['background-color','body,main'],
+  ink:['color','body,main,p,li,label,article,aside,small'],
+  title:['color','h1,h2,h3,h4,h5,h6'],
+  contrast:['color','button,.btn,.button,.action,[role="button"],input[type=submit]'],
+  link:['color','a:not(.button,.btn,.action,[role=button])'],
+  bodyFont:['font-family','body,main,p,li,a,label,button,input,select,textarea,span,article,aside,small'],
+  headingFont:['font-family','h1,h2,h3,h4,h5,h6'],
+  bodySize:['font-size','body,p,li,label,button,.action,.button,.btn,input,select,textarea'],
+  titleSize:['font-size','h1,h2,h3,h4,h5,h6'],
+  weight:['font-weight','h1,h2,h3,h4,h5,h6'],
+  leading:['line-height','body,p,li,label,small'],
+  tracking:['letter-spacing','body,h1,h2,h3,h4,h5,h6,p,li,a,label,button'],
+  margin:['margin','body :is(section,article,aside,div,header,footer,nav,main,button,h1,h2,h3,h4,h5,h6,p,ul,ol,li,img,input,textarea,select,.button,.action,.btn)'],
+  padding:['padding','body :is(section,article,aside,div,header,footer,nav,main,button,h1,h2,h3,h4,h5,h6,p,ul,ol,li,img,input,textarea,select,.button,.action,.btn)'],
+  gap:['gap','body,main,section,article,div,header,footer,nav,ul,ol,form,aside'],
+  width:['max-width','main,section,.container'],
+  sectionSpace:['padding','section'],
+  cardSpace:['padding','article,.card,.panel,aside'],
+  buttonSpace:['padding','button,.action,.button,.btn,[role=button],input[type=submit]']
+}
+for(const [key,prop] of Object.entries({radius:'border-radius',stroke:'border-color',thickness:'border-width',line:'border-style',shadow:'box-shadow'})){
+  themeGroups[key]=[prop,'button,.btn,.button,.action,[role=button],article,aside,.card,.panel,input,select,textarea,img,figure']
+}
+
+function addToken({prop,value,device},rules) {
+  check(Object.hasOwn(rules,device) && typeof prop==='string' && typeof value==='string','Invalid theme change')
+  const custom=/^--[a-zA-Z_][\w-]{0,59}$/.test(prop)
+  check(custom||Object.hasOwn(themeGroups,prop),'Unknown theme token')
+  const [name,targets]=custom?['color',null]:themeGroups[prop]
+  validateCSS(name,value)
+  const variable=custom?prop:'--ux-'+prop.replace(/[A-Z]/g,c=>'-'+c.toLowerCase())
+  rules[device].add(':root{'+variable+':'+value+' !important}')
+  if(targets)rules[device].add(':where('+targets+'){'+name+':var('+variable+') !important}')
+}
+
 export function render(source, edits, {preview=false, file='index.html', singlePage=false, ids}={}) {
   check(typeof source === 'string' && source.length <= 4_000_000 && Array.isArray(edits) && edits.length <= 2000,
     'HTML or edit history exceeds local editor limits')
@@ -221,8 +260,14 @@ export function render(source, edits, {preview=false, file='index.html', singleP
     }
   }
   register(source)
+  // Component spacing overrides general spacing regardless of the order of edits.
+  const order = Object.keys(themeGroups)
+  const themes = edits.filter(e => e?.type === 'theme')
+  themes.sort((a, b) => order.indexOf(a.prop) - order.indexOf(b.prop))
+  for (const change of themes) addToken({device:'all', ...change}, rules)
   for (const edit of edits) {
     const {type,id,scope='element',device='all',state='base',prop,value} = edit
+    if (type === 'theme') continue
     const selected = items.get(id)
     check(selected, 'Selection is unavailable. Select an element in the current preview.')
     if (type === 'insert') {

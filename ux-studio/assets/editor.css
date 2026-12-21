@@ -122,3 +122,8 @@ input[aria-invalid=true] {box-shadow:inset 0 0 0 1px #df4f46}
   body:not(.full) aside.left {inset:8px 8px auto!important}
   body:not(.full) #move {display:flex;transform:rotate(90deg)}
 }
+#theme p{font-size:12px;color:var(--muted);line-height:1.45}
+#theme input:not([type=color]){min-width:0}
+#theme>details input:not([type=color]){max-width:100%;margin:3px 0}
+#theme .field label{overflow-wrap:anywhere}
+#theme #resetTheme{font-size:12px;margin-top:14px}

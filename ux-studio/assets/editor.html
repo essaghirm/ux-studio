@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="studio" content="__STUDIO__">
-<title>Site Studio</title>
+<title>UX Studio</title>
 <link rel="stylesheet" href="editor.css">
 <script defer src="editor.js"></script>
 <script defer src="handoff.js"></script>
@@ -12,7 +12,7 @@
 <body>
   <header>
     <button id="layersToggle" data-icon="layers" aria-label="Layers" aria-controls="layers"></button>
-    <strong id="title">Site Studio</strong>
+    <strong id="title">UX Studio</strong>
     <div id="tools">
       <label class="device"><span data-icon="display"></span>
         <select id="viewport" aria-label="Viewport">
@@ -46,6 +46,7 @@
     </div>
     <div class="segments" role="group" aria-label="Inspector views">
       <button data-page="design" aria-pressed="true">Design</button>
+      <button data-page="theme" aria-pressed="false">Theme</button>
       <button data-page="agent">AI</button>
       <button data-page="changes">Changes</button>
     </div>
@@ -79,6 +80,17 @@
           </select></label>
           <div id="styles"></div>
         </div>
+      </section>
+      <section id="theme" hidden>
+        <strong>Page theme</strong>
+        <p>Changes affect every matching component on this page. Element overrides take priority. Use CSS units like 16px.</p>
+        <label class="field">Devices<select id="themeDevice"><option value="all">All</option><option value="desktop">Desktop</option><option value="tablet">Tablet</option><option value="phone">Phone</option></select></label>
+        <div id="themeFields"></div>
+        <details><summary>CSS variables</summary>
+          <p>Override existing variables on the root element or define a new one.</p>
+          <div id="customFields"></div><input aria-label="Variable name" id="varName" placeholder="--brand"><input id="varValue" aria-label="Variable value" placeholder="#245841"><button id="newToken">Set variable</button>
+        </details>
+        <button id="resetTheme">Reset theme for selected devices</button>
       </section>
       <section id="agent" hidden>
         <label>Ask AI<textarea id="prompt" rows="5" placeholder="Describe a change to this selection…"></textarea></label>

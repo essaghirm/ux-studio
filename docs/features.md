@@ -1,11 +1,12 @@
-# Site Studio features
+# UX Studio features
 
-[Install](../README.md#install) · [Walkthrough](guide.md) · [Send feedback](https://github.com/essaghirm/site-studio/issues/new/choose)
+[Install](../README.md#install) · [Walkthrough](guide.md) · [Send feedback](https://github.com/essaghirm/ux-studio/issues/new/choose)
 
 ## Available in the local editor
 
 | Area | Controls and behavior |
 | --- | --- |
+| Theme | Set primary and secondary colors, canvas, typography, margins, padding, layout, borders, shadows and custom CSS variables. Override one device or reset a group. |
 | Selection | Pick an element on the page, move or hide the inspector, reopen it with Edit, search Layers in the full editor and inspect the HTML source location. |
 | Appearance | Text color, fill, corner radius, opacity, shadow, border width, style and color. |
 | Typography | Font family, size, weight, line height, tracking, alignment and case. Fonts need to be available to the preview. |
@@ -37,8 +38,8 @@
 The skill gives your assistant procedures and reference material. The host's tools and access determine how far it can carry out each task.
 
 - Identify visitors and key journeys, evaluate references, ask how closely to follow a brand guide, plan information architecture and write copy.
-- Inspect project markers and compare six presets for quick prototypes, marketing, corporate websites, advanced CMS, commerce and SaaS. [Stack choices](../site-studio/references/discovery.md)
-- Explore style, typography and color choices with bundled UI UX Pro Max search using Python 3. Use Impeccable separately when installed. [Command coverage](../site-studio/references/parity.md)
+- Inspect project markers and compare six presets for quick prototypes, marketing, corporate websites, advanced CMS, commerce and SaaS. [Stack choices](../ux-studio/references/discovery.md)
+- Explore style, typography and color choices with bundled UI UX Pro Max search using Python 3. Use Impeccable separately when installed. [Command coverage](../ux-studio/references/parity.md)
 - Review multilingual layouts, accessibility, SEO, CMS field ownership, feature requirements, launch readiness and recovery steps.
 
 ## Current limits

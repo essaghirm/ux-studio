@@ -1,4 +1,0 @@
-interface:
-  display_name: "Site Studio"
-  short_description: "Design, preview and build websites with a local editor"
-  default_prompt: "Use $site-studio to review this project and open a local website preview."

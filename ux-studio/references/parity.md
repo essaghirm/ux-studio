@@ -1,6 +1,6 @@
 # Original skill inventory
 
-This checklist records inspected sources. The installed Impeccable context command resolved a local example. The bundled UI UX Pro Max engine produced React guidance, an RTL search result, a saved design system, an Arabic preview and token exports. Full parity is unverified. Site Studio leaves both command paths intact. Use originals only when installed and requested or applicable. Run anything that can write, including Live previews and design exports, in an isolated draft. Do not auto-install missing tools or bypass Apply.
+This checklist records inspected sources. The installed Impeccable context command resolved a local example. The bundled UI UX Pro Max engine produced React guidance, an RTL search result, a saved design system, an Arabic preview and token exports. Full parity is unverified. UX Studio leaves both command paths intact. Use originals only when installed and requested or applicable. Run anything that can write, including Live previews and design exports, in an isolated draft. Do not auto-install missing tools or bypass Apply.
 
 ## Impeccable 4.13.8
 

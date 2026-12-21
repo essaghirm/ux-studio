@@ -1,5 +1,5 @@
 name: Beta feedback
-description: Report a problem or suggest an improvement to Site Studio
+description: Report a problem or suggest an improvement to UX Studio
 title: "[Beta] "
 body:
   - type: markdown
@@ -9,7 +9,7 @@ body:
     id: setup
     attributes:
       label: Version, operating system, browser and assistant
-      placeholder: v0.1.0-beta.1, macOS, Chrome, Codex
+      placeholder: v0.2.0-beta.1, macOS, Chrome, Codex
     validations:
       required: true
   - type: dropdown

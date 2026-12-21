@@ -1,2 +1,2 @@
-site-studio/vendor/** -diff
-site-studio/scripts/parser.mjs -diff
+ux-studio/vendor/** -diff
+ux-studio/scripts/parser.mjs -diff

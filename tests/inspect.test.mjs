@@ -5,7 +5,7 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { spawnSync } from 'node:child_process'
 
-const cli = fileURLToPath(new URL('../site-studio/scripts/inspect.mjs', import.meta.url))
+const cli = fileURLToPath(new URL('../ux-studio/scripts/inspect.mjs', import.meta.url))
 const run = (...args) => spawnSync(process.execPath, [cli, ...args], { encoding: 'utf8' })
 function fixture(t, files = {}) {
   mkdirSync('.scratch', { recursive: true })

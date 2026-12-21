@@ -1,5 +1,5 @@
 import {pathToFileURL} from 'node:url';
-import {start} from '../site-studio/scripts/studio.mjs';
+import {start} from '../ux-studio/scripts/studio.mjs';
 import {createRequire} from 'node:module';
 const playwright=createRequire(import.meta.url)(process.env.PLAYWRIGHT_PATH||'playwright');
 import fs from 'node:fs';
