@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="studio" content="__STUDIO__">
+<title>Site Studio</title>
+<link rel="stylesheet" href="editor.css">
+<script defer src="editor.js"></script>
+<script defer src="handoff.js"></script>
+</head>
+<body>
+  <header>
+    <button id="layersToggle" data-icon="layers" aria-label="Layers" aria-controls="layers"></button>
+    <strong id="title">Site Studio</strong>
+    <div id="tools">
+      <label class="device"><span data-icon="display"></span>
+        <select id="viewport" aria-label="Viewport">
+          <option value="0">Fit</option><option value="1440">Desktop</option>
+          <option value="820">Tablet</option><option value="390">Phone</option>
+        </select>
+      </label>
+      <button id="original" data-icon="compare" aria-label="Original" aria-pressed="false" title="Compare with original"></button>
+      <span class="divider"></span>
+      <button id="undo" data-icon="undo" aria-label="Undo" title="Undo (⌘Z)" disabled></button>
+      <button id="redo" data-icon="redo" aria-label="Redo" title="Redo (⇧⌘Z)" disabled></button>
+      <button id="insert" data-icon="plus" aria-label="Add section"></button>
+    </div>
+    <span id="size"></span>
+    <button id="inspectToggle" data-icon="sidebar" aria-label="Inspector" aria-controls="panel"></button>
+  </header>
+  <nav id="layers" aria-label="Layers" hidden>
+    <div class="row"><strong>Layers</strong><button data-icon="x" id="hideLayers" aria-label="Hide layers"></button></div>
+    <input type="search" id="search" placeholder="Search layers" aria-label="Search layers">
+    <div id="tree"></div>
+  </nav>
+  <main>
+    <div id="canvas"><iframe title="Website preview" sandbox="allow-same-origin"></iframe></div>
+    <button id="back" hidden>Original · Return to draft</button>
+  </main>
+  <aside id="panel" aria-label="Inspector">
+    <div class="row" id="heading">
+      <strong>Inspector</strong>
+      <button id="move" data-icon="move" aria-label="Move inspector to other side"></button>
+      <button class="close" id="hide" data-icon="x" aria-label="Close inspector"></button>
+    </div>
+    <div class="segments" role="group" aria-label="Inspector views">
+      <button data-page="design" aria-pressed="true">Design</button>
+      <button data-page="agent">AI</button>
+      <button data-page="changes">Changes</button>
+    </div>
+    <div id="scroll">
+      <div id="target">
+        <strong id="selection">Select an element</strong>
+        <div id="source"></div>
+        <div class="pair">
+          <label>Scope<select id="scope">
+            <option value="element">Element</option><option value="component">Component</option>
+            <option value="section">Section</option><option value="page">Page</option><option value="global">Global</option>
+          </select></label>
+          <label>Device override<select id="device">
+            <option value="all">All devices</option><option value="phone">Phone</option>
+            <option value="tablet">Tablet</option><option value="desktop">Desktop</option>
+          </select></label>
+        </div>
+        <small id="scopeHint"></small>
+      </div>
+      <section id="design">
+        <div id="empty">
+          <span data-icon="pointer"></span>
+          <strong>Select an element</strong>
+          <p>Click the preview to inspect its content and styles.</p>
+        </div>
+        <div id="fields" hidden>
+          <div id="content"></div>
+          <label class="field">Style state<select id="pseudo">
+            <option value="base">Default</option><option value="hover">Hover</option>
+            <option value="focus">Focus</option><option value="active">Active</option>
+          </select></label>
+          <div id="styles"></div>
+        </div>
+      </section>
+      <section id="agent" hidden>
+        <label>Ask AI<textarea id="prompt" rows="5" placeholder="Describe a change to this selection…"></textarea></label>
+        <button class="primary" id="queue">Queue request</button>
+        <p>Local agents can read the queue. For chat, copy a prompt and paste the proposed JSON here.</p>
+        <div class="pair"><button id="exportPrompt">Copy prompt</button><button id="importProposal">Paste proposal</button></div>
+        <div id="requests"></div>
+      </section>
+      <section id="changes" hidden>
+        <strong>Pending changes</strong>
+        <ol id="pending"></ol>
+        <div class="pair"><button id="diff">Source diff</button><button id="discard">Discard draft</button></div>
+        <hr>
+        <strong>Snapshots</strong>
+        <input id="name" aria-label="Snapshot name" placeholder="Snapshot name">
+        <button id="save">Save snapshot</button>
+        <div id="snapshots"></div>
+      </section>
+    </div>
+    <div id="error" role="alert" hidden>
+      <span></span><button id="dismiss" data-icon="x" aria-label="Dismiss error"></button>
+    </div>
+    <footer>
+      <div class="row"><button id="status" aria-live="polite">Connecting…</button><button id="apply" class="primary" disabled>Apply</button></div>
+      <a href="editor" target="_blank" rel="noopener">Open full editor <span data-icon="open"></span></a>
+    </footer>
+  </aside>
+  <button id="edit" hidden><span data-icon="pen"></span>Edit</button>
+  <dialog aria-labelledby="modalTitle">
+    <div class="row"><strong id="modalTitle"></strong><button id="closeModal" data-icon="x" aria-label="Close dialog"></button></div>
+    <div id="modalBody"></div>
+  </dialog>
+</body>
+</html>

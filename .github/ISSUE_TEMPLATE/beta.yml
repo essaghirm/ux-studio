@@ -1,0 +1,39 @@
+name: Beta feedback
+description: Report a problem or suggest an improvement to Site Studio
+title: "[Beta] "
+body:
+  - type: markdown
+    attributes:
+      value: "This report is public. Use the gallery to reproduce problems. Remove private addresses, file paths, credentials, project content and personal data."
+  - type: input
+    id: setup
+    attributes:
+      label: Version, operating system, browser and assistant
+      placeholder: v0.1.0-beta.1, macOS, Chrome, Codex
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Which area are you testing?
+      options:
+        - Installation
+        - Visual editor
+        - Responsive layouts
+        - AI proposals
+        - Apply or history
+        - Website planning
+        - Documentation
+        - Feature request
+  - type: textarea
+    id: result
+    attributes:
+      label: What did you try and what happened?
+      description: Include steps to reproduce or describe the workflow you need.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+      description: If you include a screenshot, crop out the address bar and any private content.
