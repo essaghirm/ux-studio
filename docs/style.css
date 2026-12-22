@@ -237,10 +237,33 @@ footer a .ico {
   padding: clamp(42px, 4.6vw, 76px) 0 clamp(40px, 4vw, 64px);
   text-align: center;
 }
+.hero-meta {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  margin-bottom: 19px;
+}
+.hero-owner {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--muted);
+  font-size: 14px;
+  letter-spacing: -0.015em;
+}
+.hero-owner img {
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px #0001;
+}
+.hero-owner strong {
+  color: var(--ink);
+  font-weight: 600;
+}
 .badge {
   width: fit-content;
   gap: 8px;
-  margin: 0 auto 19px;
   border: 1px solid #e3e3e7;
   border-radius: 100px;
   padding: 6px 12px;
@@ -1065,7 +1088,7 @@ dialog img {
   #command .ico:last-child {
     margin-left: 4px;
   }
-  .badge {
+  .hero-meta {
     margin-bottom: 14px;
   }
   .top .brand img {
