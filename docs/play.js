@@ -1,4 +1,13 @@
 import { examples, sample, photos } from './demos.js?canvas=1'
+
+// Honor existing demo links once, then leave the URL to section navigation.
+const entryUrl = new URL(location.href)
+const requested = entryUrl.searchParams.get('demo')
+if (requested !== null) {
+  entryUrl.searchParams.delete('demo')
+  window.history.replaceState(window.history.state, '', entryUrl)
+}
+
 const $ = (id) => document.getElementById(id)
 const all = (s, el = document) => [...el.querySelectorAll(s)]
 const icon = (name) => `<svg class="ico" aria-hidden="true"><use href="assets/icons.svg#${name}"/></svg>`
@@ -32,7 +41,6 @@ const projects = {
   page: { ...state(), id: 'Opening line' },
 }
 const clone = structuredClone
-const requested = new URLSearchParams(location.search).get('demo')
 let current = Object.hasOwn(examples, requested) ? requested : 'bootstrap',
   onPage = false,
   compare = false,
@@ -584,11 +592,6 @@ function group(tab) {
 }
 function switchTo(key) {
   if (onPage || !Object.hasOwn(examples, key)) return
-  const url = new URL(location.href)
-  if (!url.searchParams.has('editor')) {
-    url.searchParams.set('demo', key)
-    window.history.replaceState(null, '', url)
-  }
   data().scroll = site.scrollTop
   current = key
   compare = false
