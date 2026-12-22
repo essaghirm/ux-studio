@@ -22,7 +22,7 @@
     <link rel="icon" href="assets/mark.svg" />
     <link rel="preload" href="assets/geist.woff2" as="font" type="font/woff2" crossorigin />
 
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="style.css?owner=1" />
     <link rel="stylesheet" href="demos.css?canvas=1" />
     <link rel="stylesheet" href="showcase.css?canvas=1" />
     <script type="module" src="play.js?canvas=1"></script>
@@ -479,13 +479,14 @@
           </ul>
         </div>
       </div>
-      <div class="footer-links">
-        <a href="#home"><img src="assets/uxstudio-logo.svg" width="120" height="22" alt="UX Studio" /></a
-        ><a href="https://github.com/essaghirm/ux-studio/issues/new/choose">Feedback</a
-        ><a href="https://github.com/essaghirm/ux-studio">GitHub</a
-        ><a href="https://innovancy.com/en/"
-          >Built by <strong>Innovancy</strong> <i data-icon="arrow-up-right"></i
-        ></a>
+      <div class="footer-links" id="owner">
+        <a href="#home"><img src="assets/uxstudio-logo.svg" width="120" height="22" alt="UX Studio" /></a>
+        <a href="https://github.com/essaghirm/ux-studio/issues/new/choose">Feedback</a>
+        <a href="https://github.com/essaghirm/ux-studio">GitHub</a>
+        <div class="footer-credits">
+          <a href="https://github.com/essaghirm">Owned by <strong>Mouhcine Essaghir</strong></a>
+          <a href="https://innovancy.com/en/">Built by <strong>Innovancy</strong> <i data-icon="arrow-up-right"></i></a>
+        </div>
       </div>
     </footer>
     <div id="floating" hidden></div>

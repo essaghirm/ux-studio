@@ -849,7 +849,11 @@ figcaption a {
   min-height: 122px;
   font-size: 14px;
 }
-.footer-links a:last-child {
+.footer-credits {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 24px;
   margin-left: auto;
 }
 dialog {
@@ -1136,7 +1140,7 @@ dialog img {
   .installbox .seg button {
     font-size: 12px;
   }
-  .footer-links a:last-child {
+  .footer-credits {
     width: 100%;
     margin: 0;
   }

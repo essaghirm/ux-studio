@@ -1,5 +1,7 @@
 # UX Studio
 
+Owned by [Mouhcine Essaghir](https://github.com/essaghirm) · Built by [Innovancy](https://innovancy.com/en/)
+
 **Select an element in your browser, preview a change, and decide when to write it to your HTML.** UX Studio is a local visual editor and website design skill for developers and designers.
 
 [Interactive playground](https://essaghirm.github.io/ux-studio/) · [Migration guide](docs/migration.md) · [Get started](docs/guide.md) · [Features and limits](docs/features.md) · [Download beta](https://github.com/essaghirm/ux-studio/releases/tag/v0.2.0-beta.1) · [Send feedback](https://github.com/essaghirm/ux-studio/issues/new/choose)
